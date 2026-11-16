@@ -68,6 +68,18 @@
               <ol class="log__entries">
                 <li class="log__entry" data-category="project-update">
                   <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/fieldhub-pages-that-arrive-whole.html">FieldHub — Pages That Arrive Whole</a></h3>
+                    <ul class="log__highlights"><li>On a phone, 8 of 9 pages arrived without their end. All of them now do</li><li>4 of 10 loads waited about 5 s on a connection the browser had left idle. None wait now</li><li>Median time until a page is ready: 0.2 s, and none over 0.33 s in the last run</li><li>Firmware image from 94.6 % to 84.0 % of its slot, which makes room for the SD and update work</li></ul>
+                  </div>
+                </li>
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/fieldhub-when-storage-fills-up.html">FieldHub — When Storage Fills Up</a></h3>
+                    <ul class="log__highlights"><li>A full SD card used to report rows as saved: 2,000 counted as written after it was full. It now fails the write and says so</li><li>The hub names the card's state on its pages: OK, no card, unreadable, read-only, full or write failed</li><li>A full flash crashed the hub through a bug in the ESP32 core's filesystem library. A patched copy now fails the write instead</li><li>Almost six hours on the patched build: 19 sync windows, 337 readings acknowledged, no crash</li></ul>
+                  </div>
+                </li>
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
                     <h3 class="log__title"><a href="../notes/fieldnode-v4-first-board-bring-up.html">FieldNode V4 — First Board Bring-Up</a></h3>
                     <ul class="log__highlights"><li>From a 4.14 V battery the 3.3 V, 5 V and 12 V rails measure 3.31 V, 5.05 V and 12.14 V</li><li>25 consecutive RTC wake cycles pass, and the battery reads within about 1% of a meter</li><li>All four I²C ports read an SHT40 cleanly, and the selectable 3.3, 5 and 12 V port supply is right on a meter</li><li>Still to do: reed input, real sensors on SDI-12 and RS-485, sleep current</li></ul>
                   </div>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldHub — When Storage Fills Up | Tom Armstrong</title>
+  <meta name="description" content="Two ways the FieldHub could lose readings without saying so turned up on the bench this week. A full SD card reported rows as saved, and a full flash crashed the hub. Both are fixed, and the hub now shows the card&#x27;s state on its own pages." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldhub-when-storage-fills-up.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldHub — When Storage Fills Up | Tom Armstrong" />
+  <meta property="og:description" content="Two ways the FieldHub could lose readings without saying so turned up on the bench this week. A full SD card reported rows as saved, and a full flash crashed the hub. Both are fixed, and the hub now shows the card&#x27;s state on its own pages." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldhub-when-storage-fills-up.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldHub — When Storage Fills Up",
+    "description": "Two ways the FieldHub could lose readings without saying so turned up on the bench this week. A full SD card reported rows as saved, and a full flash crashed the hub. Both are fixed, and the hub now shows the card's state on its own pages.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldhub-when-storage-fills-up.html",
+    "keywords": [
+      "fieldhub",
+      "firmware",
+      "storage",
+      "sd-card",
+      "reliability"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldHub — When Storage Fills Up</h1>
+        <p class="article-header__intro">Two ways the FieldHub could lose readings without saying so turned up on the bench this week. A full SD card reported rows as saved, and a full flash crashed the hub. Both are fixed, and the hub now shows the card&#x27;s state on its own pages.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>FieldMesh</span><span>3 min read</span><span>fieldhub, firmware, storage, sd-card, reliability</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>The SD card is becoming the FieldHub's main record of readings, so that an outage of the mobile connection doesn't lose anything. Before building on it I wanted to know how it fails, so I tested the failures on the bench: a full card, a missing card, a card in the wrong format and a full flash.</p>
+<p>The first finding was a bad one. On a full card the hub carried on reporting each row as saved. In the test, 2,000 rows were counted as written after the card was full, and the file ended with a torn row. The Arduino core holds a file's writes in a 4 KB buffer and only sends them to the card when the file is closed, and nothing checked the result of that step. Rows are now written without the buffer, so a full or failing card fails the write and the hub knows about it. The full-card test that failed now passes.</p>
+<p>The hub now names the card's state: OK, no card, unreadable (wrong format or damaged), read-only, full or write failed. The Data page shows it in full, the overview shows a short chip only when something is wrong, every wake prints it, and it is sent with the hub's status upload. It also keeps two counts, readings that never reached the card and readings dropped from flash before they were uploaded. I checked the missing-card case on the phone by taking the card out and putting it back between sync windows, and covered the others with bench tests: a card in the wrong format, a full card and a read-only file. The card's readings are now kept in one file per month with a small summary, so the Data page can list and download each month without reading the whole record.</p>
+<p>The second finding was in the flash, not the card. Testing a full flash, I crashed the bench hub into a reboot loop. The cause was one line in the filesystem library that ships with the ESP32 Arduino core (version 2.0.17): it divides by a block count that is zero in this setup, so every out-of-space error became a crash instead of an error. I now link a copy of that library with the one line changed, and the repository's check fails if the core's copy ever comes back. A test fills the flash on purpose. The stock library crashes, the patched one fails the write cleanly, and the stored readings are untouched. Then I ran the patched build for almost six hours, 19 sync windows with one node, and the hub acknowledged 337 readings with no crash and no storage error.</p>
+<p>This is groundwork. Uploads still read from flash. Uploading from the card, removing the oldest files when it fills, and cutting the power in the middle of writes are next, followed by an outage test at the rate of a 16-node hub.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="fieldnode-v4-first-board-bring-up.html">FieldNode V4 — First Board Bring-Up →</a></h2>
+        <p>The first FieldNode V4 boards arrived on 6 November. The first one has been through the bring-up suite: the power rails, RTC wake cycles and I²C ports all behave as designed, and the SDI-12 and RS-485 interfaces pass their first checks.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

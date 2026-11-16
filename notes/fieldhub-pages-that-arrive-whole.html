@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldHub — Pages That Arrive Whole | Tom Armstrong</title>
+  <meta name="description" content="The FieldHub&#x27;s pages were arriving cut short and sometimes stalled for five seconds on a phone. After a day of measuring and small fixes they arrive whole in about 0.2 s, and the firmware image went from 94.6 % to 84.0 % of its slot." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldhub-pages-that-arrive-whole.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldHub — Pages That Arrive Whole | Tom Armstrong" />
+  <meta property="og:description" content="The FieldHub&#x27;s pages were arriving cut short and sometimes stalled for five seconds on a phone. After a day of measuring and small fixes they arrive whole in about 0.2 s, and the firmware image went from 94.6 % to 84.0 % of its slot." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldhub-pages-that-arrive-whole.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldHub — Pages That Arrive Whole",
+    "description": "The FieldHub's pages were arriving cut short and sometimes stalled for five seconds on a phone. After a day of measuring and small fixes they arrive whole in about 0.2 s, and the firmware image went from 94.6 % to 84.0 % of its slot.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldhub-pages-that-arrive-whole.html",
+    "keywords": [
+      "fieldhub",
+      "firmware",
+      "performance",
+      "web"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldHub — Pages That Arrive Whole</h1>
+        <p class="article-header__intro">The FieldHub&#x27;s pages were arriving cut short and sometimes stalled for five seconds on a phone. After a day of measuring and small fixes they arrive whole in about 0.2 s, and the firmware image went from 94.6 % to 84.0 % of its slot.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>FieldMesh</span><span>3 min read</span><span>fieldhub, firmware, performance, web</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>The hub serves its own pages over its own Wi-Fi, from a microcontroller with very little spare memory. After a few weeks of adding features it felt slow on a phone, so I measured before changing anything.</p>
+<p>The first measurement showed that most pages weren't arriving whole. Each page was built as one string that grew in small pieces, and on a fragmented heap the string silently stopped growing, so the page lost its last sections. On an iPhone, 8 of 9 page loads were cut short. Reserving the page's memory in one go fixed that. The next problem was a stall: 4 of 10 loads waited about 5 s before the first byte. The hub serves one connection at a time, and the browser had opened a connection ahead of time and sent its request on another, so the hub sat waiting on the idle one. Closing a connection that has sent nothing for half a second, when another is waiting, removed the stalls.</p>
+<p>Then the pages themselves. Nearly every page carried the same 47 KB of CSS and JavaScript, so those are now served once as compressed, cached files, and pages went from roughly 55–63 KB to 7–16 KB. Reading the upload settings once per page, dropping two extra requests per load and a shorter sleep in the request loop did the rest. The median briefly got worse along the way, from 0.37 s to 0.62 s, because with smaller pages the half-second idle wait became most of a load. Cutting it to 0.1 s brought the median to 0.2 s, and the slowest load of the last run took 0.33 s.</p>
+<figure><img src="../assets/project_pics/fieldmesh/fieldhub-page-load-times.webp" alt="Dot plot of the time until a hub page was ready on the phone, one dot per page load, in four rows on a log scale. With pages going out whole, 4 of 10 loads took about 5 seconds and the median was 0.43 s. With idle connections closed after 0.5 s the slowest load took 0.9 s and the median was 0.37 s. With cached CSS and scripts the median was 0.62 s because of a remaining 0.5 s wait. With that wait cut to 0.1 s the median was 0.2 s and no load took longer than 0.33 s." title="Time until a hub page was ready on the phone across four bench runs. Each dot is one page load; the line is the median." loading="lazy" decoding="async" /><figcaption>Time until a hub page was ready on the phone across four bench runs. Each dot is one page load; the line is the median.</figcaption></figure>
+<p>Two of those changes also freed flash. Compiling without C++ exceptions, which nothing in the hub uses, saved 130 KB, and the shared files saved another 34 KB. The firmware image went from 94.6 % to 84.0 % of its slot, which leaves room for the SD storage and update work that follows.</p>
+<p>These are bench numbers from one hub and one phone, an iPhone SE, with 10 to 12 page loads per run. The setup wizards still carry their own scripts, and the overview still takes 120–160 ms to build because it counts waiting readings by reading a whole file. That goes away once uploads read from the SD card.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="fieldhub-when-storage-fills-up.html">FieldHub — When Storage Fills Up →</a></h2>
+        <p>Two ways the FieldHub could lose readings without saying so turned up on the bench this week. A full SD card reported rows as saved, and a full flash crashed the hub. Both are fixed, and the hub now shows the card&#x27;s state on its own pages.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
