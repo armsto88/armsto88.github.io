@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soundscape Atlas — Getting Ready for Real Recordings | Tom Armstrong</title>
+  <meta name="description" content="Soundscape Atlas, my map-based listening archive for long field recordings, is being prepared for its first real data. The first region is processed, BirdNET detections are in, and I checked 147 clips by ear. Nothing is public yet, and the interface is being redesigned." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/soundscape-atlas-getting-ready-for-real-recordings.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="Soundscape Atlas — Getting Ready for Real Recordings | Tom Armstrong" />
+  <meta property="og:description" content="Soundscape Atlas, my map-based listening archive for long field recordings, is being prepared for its first real data. The first region is processed, BirdNET detections are in, and I checked 147 clips by ear. Nothing is public yet, and the interface is being redesigned." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/soundscape-atlas-getting-ready-for-real-recordings.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Soundscape Atlas — Getting Ready for Real Recordings",
+    "description": "Soundscape Atlas, my map-based listening archive for long field recordings, is being prepared for its first real data. The first region is processed, BirdNET detections are in, and I checked 147 clips by ear. Nothing is public yet, and the interface is being redesigned.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/soundscape-atlas-getting-ready-for-real-recordings.html",
+    "keywords": [
+      "soundscape-atlas",
+      "bioacoustics",
+      "birdnet",
+      "web"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>Soundscape Atlas — Getting Ready for Real Recordings</h1>
+        <p class="article-header__intro">Soundscape Atlas, my map-based listening archive for long field recordings, is being prepared for its first real data. The first region is processed, BirdNET detections are in, and I checked 147 clips by ear. Nothing is public yet, and the interface is being redesigned.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>Soundscape Atlas</span><span>2 min read</span><span>soundscape-atlas, bioacoustics, birdnet, web</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Soundscape Atlas is a map-based listening archive for long environmental recordings. You pick a place on the map, see a night of activity with sunset and sunrise marked, and listen from any moment, with the species BirdNET detected in each hour laid out underneath. This week I started preparing it for its first real data: my own field recordings, now organised on an external drive.</p>
+<p>A new ingest script reads the raw multi-hour recordings, recovers each recording's date from its embedded metadata, joins recordings that were split, and cuts them into hourly segments with a listening copy and a working copy of each. The first region, northern New South Wales, is processed: 20 recordings, 313 hourly segments, no errors. Queensland and Germany are next. Nothing is public. Every segment starts unpublished, only the ones I mark published reach the website, site locations are rounded when they do, and the master metadata stays on the drive and in a private repository, out of the public one. Dawn and dusk are now computed from each site's position.</p>
+<p>For species I run BirdNET+ V3 on the working copies. On a 20-hour test recording it found 8,532 detections at 25 % confidence or more. I keep birds at 75 % or more, which leaves 2,986 detections. A flat 75 % dropped every frog call, so frogs get their own 50 % cut-off, which adds 5 frog calls from three species, 2,991 detections in all.</p>
+<p>To see how far to trust the scores, I wrote a review page that plays random clips with the scores hidden, for the ten most frequent species. I checked 147 of its 184 clips: 125 were right, 16 wrong and 6 unsure. That isn't a precision figure, because the clips span the whole score range, but the marks will set a cut-off for each species once I have listened to enough. On the site, back-to-back detections of one species merge into a single calling bout, which turned 2,985 detections into 1,214 bars on the timeline. Bars I checked by ear are green, and the rest are labelled as BirdNET only.</p>
+<p>Then I looked at the site with real data in it and decided the whole interface needed redoing. A redesign prototype with spectrogram strips was committed the same evening. Still to do: process the other regions, run BirdNET on everything, and decide how rare species and community checking fit in before anything is published.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="auris-layout-begins-and-the-front-end-changes.html">Auris — Layout Begins, and the Front End Changes →</a></h2>
+        <p>PCB layout for Auris rev A has started on an 80 × 105 mm board, serviced with the lid off. The audio front end also changed: one four-channel converter now serves up to four matched microphones, replacing the two-channel part I chose last month.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

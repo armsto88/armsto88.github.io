@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soundscape Atlas — A Map-Based Listening Archive | Tom Armstrong</title>
+  <meta name="description" content="Tom Armstrong’s Soundscape Atlas: a map-based listening archive of long field recordings, with sunrise and sunset charts and BirdNET species detections for each hour." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/projects/soundscape-atlas.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta property="og:title" content="Soundscape Atlas — A Map-Based Listening Archive" />
+  <meta property="og:description" content="A listening archive for long environmental recordings: choose a place on the map, see a night of activity and listen from any moment." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/projects/soundscape-atlas.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="nav" aria-label="Primary navigation"><div class="nav__inner">
+    <a href="../index.html" class="nav__logo"><img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" /><span>Tom Armstrong</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu"><span class="nav__toggle-lines" aria-hidden="true"><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span></span></button>
+    <ul class="nav__links" id="primary-menu"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul>
+  </div></nav>
+
+  <main id="main-content">
+    <header class="project-hero">
+      <div class="project-body">
+        <a href="../projects.html" class="back-link">All projects</a>
+        <p class="project-kicker">Bioacoustics · Field recording · Web</p>
+        <h1>Soundscape Atlas — a map-based listening archive</h1>
+        <p class="project-hero__intro">Soundscape Atlas is a listening archive for long environmental recordings. Choose a place on the map, see a recording session charted as activity through the night with sunset and sunrise marked, and listen from any moment, with the species BirdNET detected in each hour laid out beneath.</p>
+      </div>
+    </header>
+
+    <div class="project-meta-wrap"><div class="project-body">
+      <dl class="project-meta-strip">
+        <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--prototype">In development</span></dd></div>
+        <div class="project-meta-strip__item"><dt>Context</dt><dd>Personal project</dd></div>
+        <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Field recordings, data pipeline and website</dd></div>
+        <div class="project-meta-strip__item"><dt>Started</dt><dd>2026</dd></div>
+      </dl>
+    </div></div>
+
+    <article>
+      <section class="project-section" aria-labelledby="sa-idea-title"><div class="project-body">
+          <h2 id="sa-idea-title">The idea</h2>
+          <p>Hours of recording are easy to collect and hard to explore. The atlas puts each recording on a map by place, charts a session as activity through the night, and lets a listener start from any moment instead of scrubbing through the file.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-how-title"><div class="project-body">
+          <h2 id="sa-how-title">How it works</h2>
+          <p>Raw multi-hour recordings are cut into hourly segments, each with a compact listening copy and a full-quality working copy. Dawn and dusk are computed from each site’s position, so sunrise and sunset can be marked on the chart.</p>
+          <p>BirdNET+ V3 runs on the working copies. Birds and frogs have separate confidence cut-offs, because the model is less sure of frogs, and detections can be checked by ear. Back-to-back calls of one species are merged into a single bout on the timeline, and a detection checked by ear is marked as such.</p>
+          <p>Only segments I mark as published reach the website, and site locations are rounded when they do. The master metadata stays on my archive drive, out of the public repository. The site itself is static, built with JavaScript and Leaflet and hosted on Cloudflare Pages, with the audio served from Cloudflare R2.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-status-title"><div class="project-body">
+          <h2 id="sa-status-title">Where it stands</h2>
+          <p>I am preparing the first real data set. The first region is processed into hourly segments, and BirdNET detections are being checked by ear. Nothing is published yet, and the website’s interface is being redesigned.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-role-title"><div class="project-body">
+          <h2 id="sa-role-title">My contribution</h2>
+          <p>Soundscape Atlas is my own project. The recordings are my own field recordings from Australia and Germany, and I am building the ingest pipeline, the review tools and the website.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-tools-title"><div class="project-body">
+        <h2 id="sa-tools-title">Tools and technologies</h2>
+        <div class="tech-list"><span class="tag-pill">Python</span><span class="tag-pill">JavaScript</span><span class="tag-pill">Leaflet</span><span class="tag-pill">Cloudflare Pages and R2</span><span class="tag-pill">ffmpeg</span><span class="tag-pill">BirdNET</span><span class="tag-pill">Bioacoustics</span><span class="tag-pill">Passive acoustic monitoring</span></div>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-links-title"><div class="project-body">
+        <h2 id="sa-links-title">Follow the project</h2>
+        <p>Short updates are posted on the workbench as the work happens.</p>
+        <div class="project-links"><a href="https://github.com/armsto88/soundscape-atlas" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View Soundscape Atlas on GitHub</a><a href="../notes/index.html" class="btn btn--secondary">Read the workbench notes</a></div>
+      </div></section>
+    </article>
+
+    <aside class="next-item" aria-labelledby="next-project-title"><div class="project-body"><p class="next-item__label">Next project</p><h2 id="next-project-title"><a href="ecopi.html">ecoPi — autonomous acoustic monitoring →</a></h2><p>OekoFor’s intelligent audio recorder for automated environmental monitoring, with on-device AI species recognition.</p></div></aside>
+  </main>
+
+  <footer class="footer"><div class="footer__inner">
+    <div><p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p><p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p></div>
+    <nav class="footer__nav" aria-label="Footer navigation"><ul class="footer__links"><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul><ul class="footer__links"><li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+  </div></footer>
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -720,6 +720,10 @@ code {
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+.project-card--text {
+  align-self: start;
+}
+
 .project-card:hover {
   border-color: var(--olive);
   box-shadow: var(--shadow-sm);
@@ -793,6 +797,10 @@ code {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
+}
+
+.project-feature--text {
+  grid-template-columns: 1fr;
 }
 
 .project-feature__media {

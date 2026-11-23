@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldHub — Uploading From the SD Card | Tom Armstrong</title>
+  <meta name="description" content="The FieldHub now uploads from its SD card instead of its small flash buffer, oldest readings first. On the bench, 1,048 readings went up in 24 requests, each stored exactly once and in order. The long-outage test at the rate of 16 nodes is still to do." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldhub-uploading-from-the-sd-card.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldHub — Uploading From the SD Card | Tom Armstrong" />
+  <meta property="og:description" content="The FieldHub now uploads from its SD card instead of its small flash buffer, oldest readings first. On the bench, 1,048 readings went up in 24 requests, each stored exactly once and in order. The long-outage test at the rate of 16 nodes is still to do." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldhub-uploading-from-the-sd-card.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldHub — Uploading From the SD Card",
+    "description": "The FieldHub now uploads from its SD card instead of its small flash buffer, oldest readings first. On the bench, 1,048 readings went up in 24 requests, each stored exactly once and in order. The long-outage test at the rate of 16 nodes is still to do.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldhub-uploading-from-the-sd-card.html",
+    "keywords": [
+      "fieldhub",
+      "firmware",
+      "storage",
+      "uploads"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldHub — Uploading From the SD Card</h1>
+        <p class="article-header__intro">The FieldHub now uploads from its SD card instead of its small flash buffer, oldest readings first. On the bench, 1,048 readings went up in 24 requests, each stored exactly once and in order. The long-outage test at the rate of 16 nodes is still to do.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>FieldMesh</span><span>2 min read</span><span>fieldhub, firmware, storage, uploads</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Until now the hub uploaded only from its flash. Flash holds about 2,400 readings, and when it fills the oldest are dropped, uploaded or not. At 16 nodes on the five-minute default, that is about 12 hours without a mobile connection, even though the SD card holds every reading. Last week's work made the card trustworthy. This week the uploads moved onto it.</p>
+<p>The hub now sends readings from the card, oldest first, and the card keeps its own upload position, so a card put back in its hub picks up where it stopped. A card the hub has not seen before counts as already uploaded, so a card from another hub never sends that hub's old backlog, and the pages say that a different hub's card is in. Readings that only reached flash while the card was out go up from flash. When the card fills, the hub removes its oldest month file, but only after that wake's upload, and it counts what it removed on its pages, in its status and on the dashboard's FieldHub card. Flash makes room by dropping whole pieces, which also fixes a purge that stopped working above about 72 % use.</p>
+<p>On the bench, 1,025 readings were waiting: some in flash from before the update, some from two windows run without the card, and the newest on the card. They went up in that order, and with the 23 from the next window the hub sent 1,048 readings in 24 requests, each stored exactly once. One request was cut by a brownout on the bench's breadboard supply, and the next wake carried on from the exact byte.</p>
+<p>This is still bench evidence. Power cuts in the middle of writes, and a 48-hour outage at the rate of a 16-node hub, are the next tests.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="fieldhub-pages-that-arrive-whole.html">FieldHub — Pages That Arrive Whole →</a></h2>
+        <p>The FieldHub&#x27;s pages were arriving cut short and sometimes stalled for five seconds on a phone. After a day of measuring and small fixes they arrive whole in about 0.2 s, and the firmware image went from 94.6 % to 84.0 % of its slot.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

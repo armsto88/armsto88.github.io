@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auris — Field-Ready Acoustic Recorder | Tom Armstrong</title>
+  <meta name="description" content="Tom Armstrong’s Auris project: a mid-cost, field-ready passive acoustic recorder with solar power, LTE and up to four matched microphones, now in hardware design." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/projects/auris.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta property="og:title" content="Auris — Field-Ready Acoustic Recorder" />
+  <meta property="og:description" content="A mid-cost passive acoustic recorder with solar power, LTE and up to four matched microphones, now in hardware design." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/projects/auris.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="nav" aria-label="Primary navigation"><div class="nav__inner">
+    <a href="../index.html" class="nav__logo"><img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" /><span>Tom Armstrong</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu"><span class="nav__toggle-lines" aria-hidden="true"><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span></span></button>
+    <ul class="nav__links" id="primary-menu"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul>
+  </div></nav>
+
+  <main id="main-content">
+    <header class="project-hero">
+      <div class="project-body">
+        <a href="../projects.html" class="back-link">All projects</a>
+        <p class="project-kicker">Passive acoustics · Embedded hardware · Solar power</p>
+        <h1>Auris — field-ready acoustic recorder</h1>
+        <p class="project-hero__intro">Auris is a mid-cost passive acoustic recorder in hardware design. It is meant to sit between low-cost DIY recorders and expensive professional systems: it records on a schedule to a microSD card, runs from a solar-charged battery, reports over the mobile network and is set up from a phone over its own Wi-Fi, with no laptop needed.</p>
+      </div>
+    </header>
+
+    <div class="project-meta-wrap"><div class="project-body">
+      <dl class="project-meta-strip">
+        <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--prototype">In design</span></dd></div>
+        <div class="project-meta-strip__item"><dt>Context</dt><dd>Independent project</dd></div>
+        <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Concept, architecture and hardware design</dd></div>
+        <div class="project-meta-strip__item"><dt>Started</dt><dd>2026</dd></div>
+      </dl>
+    </div></div>
+
+    <article>
+      <section class="project-section" aria-labelledby="auris-problem-title"><div class="project-body">
+          <h2 id="auris-problem-title">The monitoring problem</h2>
+          <p>Passive acoustic monitoring forces a trade-off. Low-cost recorders are affordable but fragile and hard to use in the field. Professional systems are reliable but expensive and inflexible.</p>
+          <p>Auris aims for the middle: affordable enough to deploy in 10 to 100 or more units, robust enough for weeks to months in the field, and simple enough to set up without friction.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="auris-design-title"><div class="project-body">
+          <h2 id="auris-design-title">The design</h2>
+          <p>The board is built around an ESP32-S3 module on a four-layer PCB of 80 × 105 mm. An LTE Cat 1 modem covers Europe, Australia and New Zealand, and a real-time clock wakes the board on schedule, so the recorder is fully off between recording and sync tasks. The power design started from the FieldMesh hub and node, with the solar charger under review, and each deployment’s battery and panel are sized from its recording schedule.</p>
+          <p>The audio front end takes up to four microphone capsules into one four-channel converter, so that the four channels are matched well enough for array and localisation work. Recordings are FLAC by default, with WAV selectable, and go to a microSD card; a card of up to 1 TB is meant to cover a year between collections.</p>
+          <p>The whole design is documented in the project’s public repository: the schematic, a parts list with LCSC part numbers, notes from each part’s datasheet and a hardware guide.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="auris-status-title"><div class="project-body">
+          <h2 id="auris-status-title">Where it stands</h2>
+          <p>Auris is in hardware design. The schematic went through two independent datasheet reviews and was frozen for layout on 19 November 2026, at 346 parts across the power, audio, LTE and MCU sheets. Layout of the rev A board is under way.</p>
+          <p>Nothing has been built or measured yet. Every figure so far comes from a datasheet or a calculation. The first board is where I will measure the audio noise, starting with the converter at the input setting I use.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="auris-role-title"><div class="project-body">
+          <h2 id="auris-role-title">My contribution</h2>
+          <p>Auris is my own project. I set the concept and architecture, chose the parts, and am designing the schematic and the PCB.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="auris-tools-title"><div class="project-body">
+        <h2 id="auris-tools-title">Tools and technologies</h2>
+        <div class="tech-list"><span class="tag-pill">EasyEDA Pro</span><span class="tag-pill">PCB design</span><span class="tag-pill">ESP32-S3</span><span class="tag-pill">LTE Cat 1</span><span class="tag-pill">Solar power</span><span class="tag-pill">Low-power hardware</span><span class="tag-pill">Audio front ends</span><span class="tag-pill">Passive acoustic monitoring</span></div>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="auris-links-title"><div class="project-body">
+        <h2 id="auris-links-title">Follow the project</h2>
+        <p>Short updates are posted on the workbench as the work happens.</p>
+        <div class="project-links"><a href="https://github.com/armsto88/Auris" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View Auris on GitHub</a><a href="../notes/index.html" class="btn btn--secondary">Read the workbench notes</a></div>
+      </div></section>
+    </article>
+
+    <aside class="next-item" aria-labelledby="next-project-title"><div class="project-body"><p class="next-item__label">Next project</p><h2 id="next-project-title"><a href="soundscape-atlas.html">Soundscape Atlas — a map-based listening archive →</a></h2><p>A listening archive for long environmental recordings: choose a place on the map, see a night of activity and listen from any moment.</p></div></aside>
+  </main>
+
+  <footer class="footer"><div class="footer__inner">
+    <div><p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p><p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p></div>
+    <nav class="footer__nav" aria-label="Footer navigation"><ul class="footer__links"><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul><ul class="footer__links"><li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+  </div></footer>
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

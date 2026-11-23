@@ -64,8 +64,48 @@
           <h2 class="log__month"><time datetime="2026-11">November 2026</time></h2>
           <ol class="log__projects">
             <li class="log__project-group" data-accent="1">
+              <p class="log__project">Soundscape Atlas</p>
+              <ol class="log__entries">
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/soundscape-atlas-getting-ready-for-real-recordings.html">Soundscape Atlas — Getting Ready for Real Recordings</a></h3>
+                    <ul class="log__highlights"><li>First region processed: 20 recordings cut into 313 hourly segments, none published yet</li><li>BirdNET+ V3 on a 20-hour test: 8,532 detections at 25 % or more, 2,991 kept with separate cut-offs for birds (75 %) and frogs (50 %)</li><li>I checked 147 clips by ear: 125 right, 16 wrong, 6 unsure</li><li>With real data in it, I decided the whole interface needs redesigning</li></ul>
+                  </div>
+                </li>
+              </ol>
+            </li>
+            <li class="log__project-group" data-accent="2">
+              <p class="log__project">Auris</p>
+              <ol class="log__entries">
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/auris-layout-begins-and-the-front-end-changes.html">Auris — Layout Begins, and the Front End Changes</a></h3>
+                    <ul class="log__highlights"><li>Rev A board: 80 × 105 mm, four layers, every part on the top side, serviced with the lid off</li><li>Scripted placement took eight passes, then I switched to placing the parts by hand</li><li>Audio front end: one TLV320ADC5140 for up to four matched microphones, replacing the PCM1863</li><li>Not measured yet: the converter's noise at the input setting I use</li></ul>
+                  </div>
+                </li>
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/auris-two-reviews-and-a-frozen-schematic.html">Auris — Two Reviews and a Frozen Schematic</a></h3>
+                    <ul class="log__highlights"><li>All four sheets (power, audio, LTE, MCU) captured in EasyEDA Pro and checked part by part against the design files</li><li>First review: 2 blockers, 9 must-fix, 33 should-fix. Second, independent review: no blockers, 2 must-fix</li><li>Schematic frozen at 346 parts and tagged, so layout starts from a fixed baseline</li><li>Still nothing built or measured: every number so far is from a datasheet or a calculation</li></ul>
+                  </div>
+                </li>
+              </ol>
+            </li>
+            <li class="log__project-group" data-accent="3">
               <p class="log__project">FieldMesh</p>
               <ol class="log__entries">
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/fieldhub-first-updates-over-the-mobile-network.html">FieldHub — First Updates Over the Mobile Network</a></h3>
+                    <ul class="log__highlights"><li>Signed releases reached the bench hub over the mobile network and installed</li><li>A wrong signature and an older release are refused, and a new version that can't reach the server is undone and reported</li><li>A power cut at about 950 KB continued from 524,288 bytes, fetched the rest and passed its check</li><li>Next: the same for nodes, through the hub</li></ul>
+                  </div>
+                </li>
+                <li class="log__entry" data-category="project-update">
+                  <div class="log__text">
+                    <h3 class="log__title"><a href="../notes/fieldhub-uploading-from-the-sd-card.html">FieldHub — Uploading From the SD Card</a></h3>
+                    <ul class="log__highlights"><li>Uploads now read from the SD card, oldest first, and the card remembers where it stopped</li><li>Bench: 1,048 readings went up in 24 requests, each stored exactly once and in order</li><li>A full card removes its oldest month only after that wake's upload, and counts what it removed</li><li>A card from another hub keeps its old readings off the upload, and the hub says so</li></ul>
+                  </div>
+                </li>
                 <li class="log__entry" data-category="project-update">
                   <div class="log__text">
                     <h3 class="log__title"><a href="../notes/fieldhub-pages-that-arrive-whole.html">FieldHub — Pages That Arrive Whole</a></h3>
@@ -103,7 +143,7 @@
         <div class="log__group">
           <h2 class="log__month"><time datetime="2026-10">October 2026</time></h2>
           <ol class="log__projects">
-            <li class="log__project-group" data-accent="1">
+            <li class="log__project-group" data-accent="3">
               <p class="log__project">FieldMesh</p>
               <ol class="log__entries">
                 <li class="log__entry" data-category="project-update">
@@ -183,7 +223,7 @@
                 </li>
               </ol>
             </li>
-            <li class="log__project-group" data-accent="3">
+            <li class="log__project-group" data-accent="4">
               <p class="log__project">Sketch Surf</p>
               <ol class="log__entries">
                 <li class="log__entry" data-category="project-update">

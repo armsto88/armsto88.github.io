@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldHub — First Updates Over the Mobile Network | Tom Armstrong</title>
+  <meta name="description" content="A FieldHub can now update itself over the mobile network. On the bench, signed releases arrived, a wrong signature and an older release were refused, an interrupted download carried on where it stopped, and a version that couldn&#x27;t reach the server was undone." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldhub-first-updates-over-the-mobile-network.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldHub — First Updates Over the Mobile Network | Tom Armstrong" />
+  <meta property="og:description" content="A FieldHub can now update itself over the mobile network. On the bench, signed releases arrived, a wrong signature and an older release were refused, an interrupted download carried on where it stopped, and a version that couldn&#x27;t reach the server was undone." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldhub-first-updates-over-the-mobile-network.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldHub — First Updates Over the Mobile Network",
+    "description": "A FieldHub can now update itself over the mobile network. On the bench, signed releases arrived, a wrong signature and an older release were refused, an interrupted download carried on where it stopped, and a version that couldn't reach the server was undone.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldhub-first-updates-over-the-mobile-network.html",
+    "keywords": [
+      "fieldhub",
+      "firmware",
+      "ota",
+      "updates"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldHub — First Updates Over the Mobile Network</h1>
+        <p class="article-header__intro">A FieldHub can now update itself over the mobile network. On the bench, signed releases arrived, a wrong signature and an older release were refused, an interrupted download carried on where it stopped, and a version that couldn&#x27;t reach the server was undone.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>FieldMesh</span><span>2 min read</span><span>fieldhub, firmware, ota, updates</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>The hub's update machinery, with signed releases, checked downloads and rollback, was proven on the bench in July. But no update had ever reached a hub over the mobile network, and in October publishing a release failed when a proxy in front of the backend cut off the request that carried the image. This week I got it working end to end.</p>
+<p>Releases are now published from my computer as a plain file through a one-time link. The server checks the signature and the size before it lists the release. Seven releases, v1.0.0 to v1.0.6, went through that path, and each was downloaded back and checked byte for byte. On the dashboard, a hub's Firmware card shows its version, a one-line note on what is new and the result of the last update, and a build that was never published shows as a dev build.</p>
+<p>On the bench hub, over the mobile network, an update installs after the readings have been uploaded, and in the hub's normal wake: 756 readings went up first, and a download that runs into the wake's time limit stops, so the hub still powers down by 274 s. A release with a wrong signature was refused after the manifest alone, and an older release was refused too. I cut the hub's power about 950 KB into a download; the next wake continued from 524,288 bytes, fetched the rest in two requests and checked the whole image before it started. A whole image of about 1.4 MB took about 150 s over three requests.</p>
+<p>The part I care most about is what happens when a new version is wrong. A hub that reports to FieldMesh keeps a new version only after its first wake has run the card, the radio and the upload and reached the server. With the SIM taken out, the hub went back to the old version at its next wake and reported the update as undone. A restart during the trial was undone the same way, and a version undone three times is given up on.</p>
+<p>Two things are not tested yet. The low-battery guard, which holds an update below 3.5 V, needs a bench supply I don't have. And nodes: updating them through the hub is designed and in progress.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="auris-two-reviews-and-a-frozen-schematic.html">Auris — Two Reviews and a Frozen Schematic →</a></h2>
+        <p>The Auris schematic is now captured in EasyEDA Pro, checked twice against the datasheets and frozen for PCB layout. The first review found two blockers. The second, independent one found none. Nothing is built or measured yet.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
