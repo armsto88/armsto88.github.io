@@ -60,15 +60,22 @@
 
       <section class="project-section" aria-labelledby="auris-design-title"><div class="project-body">
           <h2 id="auris-design-title">The design</h2>
-          <p>The board is built around an ESP32-S3 module on a four-layer PCB of 80 × 105 mm. An LTE Cat 1 modem covers Europe, Australia and New Zealand, and a real-time clock wakes the board on schedule, so the recorder is fully off between recording and sync tasks. The power design started from the FieldMesh hub and node, with the solar charger under review, and each deployment’s battery and panel are sized from its recording schedule.</p>
+          <p>The board is designed around an ESP32-S3 module on a four-layer PCB of 80 × 105 mm. An LTE Cat 1 modem covers Europe, Australia and New Zealand, and a real-time clock wakes the board on schedule, so the recorder is fully off between recording and sync tasks.</p>
+          <p>The power design started from the FieldMesh hub and node. Solar charging goes through a TI BQ25798 buck-boost charger with maximum power point tracking, behind a protection stage that accepts 6, 9 and 12 V-class panels. The battery is a protected single-cell lithium-ion pack on a two-pin connector, and a temperature sensor on the board, beside that connector, keeps charging inside a set temperature window. Each deployment’s battery and panel are sized from its recording schedule.</p>
           <p>The audio front end takes up to four microphone capsules into one four-channel converter, so that the four channels are matched well enough for array and localisation work. Recordings are FLAC by default, with WAV selectable, and go to a microSD card; a card of up to 1 TB is meant to cover a year between collections.</p>
-          <p>The whole design is documented in the project’s public repository: the schematic, a parts list with LCSC part numbers, notes from each part’s datasheet and a hardware guide.</p>
+          <p>The whole design is documented as I go: the schematic and PCB layout, a parts list with LCSC part numbers, notes from each part’s datasheet, the design reviews and a hardware guide.</p>
+          <p class="project-gallery-label">Rev A board design, 3D render</p>
+          <div class="project-gallery project-gallery--two project-gallery--bleed">
+            <figure><a class="project-gallery__link" href="../assets/project_pics/auris/auris-rev-a-top.webp" data-lightbox="auris" data-alt="3D render of the Auris rev A circuit board design, component side, with the ESP32-S3 module, LTE modem, SIM and microSD holders, USB-C port, coin-cell holder, battery and solar connectors and four microphone connectors"><img src="../assets/project_pics/auris/auris-rev-a-top-800.webp" srcset="../assets/project_pics/auris/auris-rev-a-top-400.webp 400w, ../assets/project_pics/auris/auris-rev-a-top-800.webp 800w, ../assets/project_pics/auris/auris-rev-a-top.webp 1600w" sizes="(max-width: 720px) 50vw, 360px" width="1600" height="1800" alt="3D render of the Auris rev A circuit board design, component side, with the ESP32-S3 module, LTE modem, SIM and microSD holders, USB-C port, coin-cell holder, battery and solar connectors and four microphone connectors" loading="lazy" decoding="async" /></a><figcaption>Component side: ESP32-S3, LTE modem, storage, power and four microphone inputs</figcaption></figure>
+            <figure><a class="project-gallery__link" href="../assets/project_pics/auris/auris-rev-a-bottom.webp" data-lightbox="auris" data-alt="3D render of the underside of the Auris rev A circuit board design, with the AURIS wordmark"><img src="../assets/project_pics/auris/auris-rev-a-bottom-800.webp" srcset="../assets/project_pics/auris/auris-rev-a-bottom-400.webp 400w, ../assets/project_pics/auris/auris-rev-a-bottom-800.webp 800w, ../assets/project_pics/auris/auris-rev-a-bottom.webp 1600w" sizes="(max-width: 720px) 50vw, 360px" width="1600" height="1800" alt="3D render of the underside of the Auris rev A circuit board design, with the AURIS wordmark" loading="lazy" decoding="async" /></a><figcaption>Underside, with the AURIS wordmark</figcaption></figure>
+          </div>
       </div></section>
 
       <section class="project-section" aria-labelledby="auris-status-title"><div class="project-body">
           <h2 id="auris-status-title">Where it stands</h2>
-          <p>Auris is in hardware design. The schematic went through two independent datasheet reviews and was frozen for layout on 19 November 2026, at 346 parts across the power, audio, LTE and MCU sheets. Layout of the rev A board is under way.</p>
-          <p>Nothing has been built or measured yet. Every figure so far comes from a datasheet or a calculation. The first board is where I will measure the audio noise, starting with the converter at the input setting I use.</p>
+          <p>Auris is in hardware design. The schematic went through two independent datasheet reviews and was frozen for layout on 19 November 2026, at 346 parts across the power, audio, LTE and MCU sheets. Approved changes since then have gone through change control, and the board now carries 376 parts.</p>
+          <p>As of 27 November 2026 the rev A board is fully routed and its design-rule check is clean. The same day, two independent reviews went through its critical areas: the LTE antenna feed, the switching converters, the battery current path and the analog audio. The fixes chosen for rev A are applied, and the rest are listed for rev B. The boards have not been ordered yet; the next step is the fabrication files.</p>
+          <p>Nothing has been built or measured yet. Every figure so far comes from a datasheet, a calculation or a simulation. The first board is where I will measure the audio noise, starting with the converter at the input setting I use.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="auris-role-title"><div class="project-body">
@@ -84,10 +91,11 @@
       <section class="project-section" aria-labelledby="auris-links-title"><div class="project-body">
         <h2 id="auris-links-title">Follow the project</h2>
         <p>Short updates are posted on the workbench as the work happens.</p>
-        <div class="project-links"><a href="https://github.com/armsto88/Auris" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View Auris on GitHub</a><a href="../notes/index.html" class="btn btn--secondary">Read the workbench notes</a></div>
+        <div class="project-links"><a href="../notes/index.html" class="btn btn--primary">Read the workbench notes</a></div>
       </div></section>
     </article>
 
+    <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded project image" inert><div class="lightbox__content"><button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">‹</button><button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">›</button><button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image">×</button><img class="lightbox__image" id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" /><p class="lightbox__counter" id="lightbox-counter" aria-live="polite"></p></div></div>
     <aside class="next-item" aria-labelledby="next-project-title"><div class="project-body"><p class="next-item__label">Next project</p><h2 id="next-project-title"><a href="soundscape-atlas.html">Soundscape Atlas — a map-based listening archive →</a></h2><p>A listening archive for long environmental recordings: choose a place on the map, see a night of activity and listen from any moment.</p></div></aside>
   </main>
 

@@ -835,6 +835,16 @@ code {
   background: var(--dark);
 }
 
+/* Pictures whose subject runs off the bottom-left edge: no padding, pinned to that corner. */
+.project-feature__media picture {
+  display: contents;
+}
+
+.project-feature__media--bleed img {
+  padding: 0;
+  object-position: left bottom;
+}
+
 .project-feature:hover .project-feature__media img {
   transform: scale(1.015);
 }
@@ -1465,6 +1475,21 @@ code {
   padding: 0.65rem 0.75rem;
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+/* Renders that run off the tile's bottom edge: no frame, natural height, two across at every width. */
+.project-gallery.project-gallery--bleed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-gallery--bleed a {
+  padding: 0;
+  background: var(--dark);
+}
+
+.project-gallery.project-gallery--bleed img {
+  height: auto;
+  background: none;
 }
 
 .principle-list {
