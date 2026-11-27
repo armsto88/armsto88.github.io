@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Soundscape Atlas — A Map-Based Listening Archive | Tom Armstrong</title>
-  <meta name="description" content="Tom Armstrong’s Soundscape Atlas: a map-based listening archive of long field recordings, with sunrise and sunset charts and BirdNET species detections for each hour." />
+  <meta name="description" content="Tom Armstrong’s Soundscape Atlas, live at soundscapeatlas.com: a map-based listening archive of long field recordings, with sunset and sunrise charts and BirdNET species detections for each hour." />
   <meta name="theme-color" content="#556241" />
   <link rel="canonical" href="https://tomarmstrong.net/projects/soundscape-atlas.html" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="../site.webmanifest" />
   <meta property="og:title" content="Soundscape Atlas — A Map-Based Listening Archive" />
-  <meta property="og:description" content="A listening archive for long environmental recordings: choose a place on the map, see a night of activity and listen from any moment." />
+  <meta property="og:description" content="A listening archive for long environmental recordings, live since November 2026: choose a place on the map, see a night of activity and listen from any moment." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://tomarmstrong.net/projects/soundscape-atlas.html" />
   <meta property="og:site_name" content="Tom Armstrong" />
@@ -38,16 +38,17 @@
         <a href="../projects.html" class="back-link">All projects</a>
         <p class="project-kicker">Bioacoustics · Field recording · Web</p>
         <h1>Soundscape Atlas — a map-based listening archive</h1>
-        <p class="project-hero__intro">Soundscape Atlas is a listening archive for long environmental recordings. Choose a place on the map, see a recording session charted as activity through the night with sunset and sunrise marked, and listen from any moment, with the species BirdNET detected in each hour laid out beneath.</p>
+        <p class="project-hero__intro">Soundscape Atlas is a listening archive of long environmental recordings, live since 25 November 2026. Choose a place on the map, see each recording session charted as activity through the night with sunset and sunrise marked, and listen from any moment, with the birds and frogs BirdNET detected laid out beneath, hour by hour.</p>
+        <div class="project-links project-hero__links"><a href="https://soundscapeatlas.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Visit soundscapeatlas.com</a></div>
       </div>
     </header>
 
     <div class="project-meta-wrap"><div class="project-body">
       <dl class="project-meta-strip">
-        <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--prototype">In development</span></dd></div>
+        <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--active">Live</span></dd></div>
         <div class="project-meta-strip__item"><dt>Context</dt><dd>Personal project</dd></div>
         <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Field recordings, data pipeline and website</dd></div>
-        <div class="project-meta-strip__item"><dt>Started</dt><dd>2026</dd></div>
+        <div class="project-meta-strip__item"><dt>Timeline</dt><dd>Started 2026; live since 25 November 2026</dd></div>
       </dl>
     </div></div>
 
@@ -57,34 +58,114 @@
           <p>Hours of recording are easy to collect and hard to explore. The atlas puts each recording on a map by place, charts a session as activity through the night, and lets a listener start from any moment instead of scrubbing through the file.</p>
       </div></section>
 
-      <section class="project-section" aria-labelledby="sa-how-title"><div class="project-body">
-          <h2 id="sa-how-title">How it works</h2>
-          <p>Raw multi-hour recordings are cut into hourly segments, each with a compact listening copy and a full-quality working copy. Dawn and dusk are computed from each site’s position, so sunrise and sunset can be marked on the chart.</p>
-          <p>BirdNET+ V3 runs on the working copies. Birds and frogs have separate confidence cut-offs, because the model is less sure of frogs, and detections can be checked by ear. Back-to-back calls of one species are merged into a single bout on the timeline, and a detection checked by ear is marked as such.</p>
-          <p>Only segments I mark as published reach the website, and site locations are rounded when they do. The master metadata stays on my archive drive, out of the public repository. The site itself is static, built with JavaScript and Leaflet and hosted on Cloudflare Pages, with the audio served from Cloudflare R2.</p>
+      <section class="project-section" aria-labelledby="sa-live-title"><div class="project-body">
+          <h2 id="sa-live-title">What’s live</h2>
+          <p>The atlas went live on 25 November 2026 with four places: three in the Northern Rivers of New South Wales, in rainforest and at a dam, and one on the New England Tablelands, a woodland dam at 1,000 m. Together they hold 68 hours, with 57 birds and 6 frogs heard so far.</p>
+          <p>The recordings are my own: about 700 hours from Australia and Germany. One new place goes up every week or two, and recordings from Queensland and Germany are processed and waiting.</p>
       </div></section>
 
-      <section class="project-section" aria-labelledby="sa-status-title"><div class="project-body">
-          <h2 id="sa-status-title">Where it stands</h2>
-          <p>I am preparing the first real data set. The first region is processed into hourly segments, and BirdNET detections are being checked by ear. Nothing is published yet, and the website’s interface is being redesigned.</p>
+      <section class="project-section" aria-labelledby="sa-listening-title">
+        <div class="project-body">
+          <h2 id="sa-listening-title">Listening</h2>
+          <p>A place page has a short description, a link to support a local conservation group, the dawn chorus ready to play, and a chart of each recording session. Opening an hour shows its spectrogram, with every species BirdNET detected on its own lane underneath.</p>
+        </div>
+        <div class="showcase" data-showcase>
+          <div class="laptop" id="sa-screens-panel" role="tabpanel" aria-labelledby="sa-view-place">
+            <div class="laptop__screen">
+              <a class="laptop__display" href="../assets/project_pics/soundscape-atlas/desktop-place.webp" data-lightbox="soundscape-atlas" data-alt="Soundscape Atlas place page for Boomerang Falls, with a description, a Care for this place link to the Big Scrub Rainforest Conservancy, a Dawn chorus play button, a small locator map, and a chart of sound activity from afternoon to the next morning with sunset and sunrise marked" data-showcase-link>
+                <img src="../assets/project_pics/soundscape-atlas/desktop-place.webp" width="1600" height="1000" alt="Soundscape Atlas place page for Boomerang Falls, with a description, a Care for this place link to the Big Scrub Rainforest Conservancy, a Dawn chorus play button, a small locator map, and a chart of sound activity from afternoon to the next morning with sunset and sunrise marked" decoding="async" data-showcase-image />
+              </a>
+            </div>
+            <div class="laptop__base" aria-hidden="true"></div>
+          </div>
+          <div class="showcase__tabs" role="tablist" aria-label="Soundscape Atlas screens">
+            <button type="button" role="tab" id="sa-view-place" aria-selected="true" aria-controls="sa-screens-panel" tabindex="0" data-src="../assets/project_pics/soundscape-atlas/desktop-place.webp" data-alt="Soundscape Atlas place page for Boomerang Falls, with a description, a Care for this place link to the Big Scrub Rainforest Conservancy, a Dawn chorus play button, a small locator map, and a chart of sound activity from afternoon to the next morning with sunset and sunrise marked" data-caption="A place page: the description, a link to support a local conservation group, the dawn chorus to play, and the session charted through the night with sunset and sunrise marked.">Place</button>
+            <button type="button" role="tab" id="sa-view-hour" aria-selected="false" aria-controls="sa-screens-panel" tabindex="-1" data-src="../assets/project_pics/soundscape-atlas/desktop-hour.webp" data-alt="The 06:00 to 07:00 hour at Boomerang Falls: a spectrogram above one lane per species, including Brown Cuckoo-Dove, Sulphur-crested Cockatoo and Eastern Whipbird, each lane marking when BirdNET detected its calls, with the session notes below" data-caption="One hour opened: the spectrogram, with each species BirdNET detected on its own lane beneath it, and the session notes below.">Hour</button>
+            <button type="button" role="tab" id="sa-view-atlas" aria-selected="false" aria-controls="sa-screens-panel" tabindex="-1" data-src="../assets/project_pics/soundscape-atlas/desktop-atlas.webp" data-alt="Soundscape Atlas map of north-eastern New South Wales with four recording places marked, and a sidebar listing New England and Northern Rivers under New South Wales: 4 places, 68 hours" data-caption="The atlas: every recording place on a map, with a sidebar grouped by region.">Atlas</button>
+            <button type="button" role="tab" id="sa-view-species" aria-selected="false" aria-controls="sa-screens-panel" tabindex="-1" data-src="../assets/project_pics/soundscape-atlas/desktop-species.webp" data-alt="Soundscape Atlas Species page: a grid of birds, each shown as a round crop of a historical plate with its common and scientific names and the number of places and calls" data-caption="The Species page: every bird and frog heard so far, as plates, each leading to the places it was heard.">Species</button>
+          </div>
+          <p class="showcase__caption" aria-live="polite" data-showcase-caption>A place page: the description, a link to support a local conservation group, the dawn chorus to play, and the session charted through the night with sunset and sunrise marked.</p>
+          <p class="showcase__credit">Screens on this page are from <a href="https://soundscapeatlas.com" target="_blank" rel="noopener noreferrer">soundscapeatlas.com</a> on 27 November 2026. Map data © OpenStreetMap contributors.</p>
+        </div>
+        <div class="project-body">
+          <ul class="principle-list">
+            <li><strong>Session charts and hour views:</strong> each session as activity through the night, and each hour as a spectrogram with species lanes.</li>
+            <li><strong>Session notes:</strong> the first bird of the morning, the dawn chorus at its fullest and the night’s moments.</li>
+            <li><strong>Species search</strong> across all places.</li>
+            <li><strong>Now Playing:</strong> a full-screen view with a sleep timer and lock-screen controls.</li>
+            <li><strong>Night theme</strong>, and the atlas can be added to a phone’s Home Screen as an app.</li>
+            <li><strong>Free accounts</strong> to save sessions and hours, and to leave comments at a moment in time.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="sa-phone-title">
+        <div class="project-body">
+          <h2 id="sa-phone-title">On a phone</h2>
+          <p>The redesigned interface is laid out for phones first. The map opens with a pull-up sheet, and Now Playing fills the screen with the bird calling now.</p>
+        </div>
+        <div class="phone-row">
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/soundscape-atlas/phone-atlas.webp" data-lightbox="soundscape-atlas" data-alt="Soundscape Atlas on a phone: the map with the Northern Rivers places grouped and Imbota Nature Reserve marked, above a pull-up sheet listing the regions of New South Wales"><img src="../assets/project_pics/soundscape-atlas/phone-atlas-400.webp" srcset="../assets/project_pics/soundscape-atlas/phone-atlas-400.webp 400w, ../assets/project_pics/soundscape-atlas/phone-atlas.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Soundscape Atlas on a phone: the map with the Northern Rivers places grouped and Imbota Nature Reserve marked, above a pull-up sheet listing the regions of New South Wales" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Atlas</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/soundscape-atlas/phone-place.webp" data-lightbox="soundscape-atlas" data-alt="Imbota Nature Reserve place page on a phone, with a Dawn chorus button, a session chart from 17:31 to 08:03 with sunset and sunrise marked, and session notes"><img src="../assets/project_pics/soundscape-atlas/phone-place-400.webp" srcset="../assets/project_pics/soundscape-atlas/phone-place-400.webp 400w, ../assets/project_pics/soundscape-atlas/phone-place.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Imbota Nature Reserve place page on a phone, with a Dawn chorus button, a session chart from 17:31 to 08:03 with sunset and sunrise marked, and session notes" loading="lazy" decoding="async" /></a></div>
+            <figcaption>A place</figcaption>
+          </figure>
+          <figure class="phone-row__item phone-row__item--solo">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/soundscape-atlas/phone-species.webp" data-lightbox="soundscape-atlas" data-alt="Species list on a phone: birds with a small plate, common and scientific names, and the number of places and calls, above the mini player and the tab bar"><img src="../assets/project_pics/soundscape-atlas/phone-species-400.webp" srcset="../assets/project_pics/soundscape-atlas/phone-species-400.webp 400w, ../assets/project_pics/soundscape-atlas/phone-species.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Species list on a phone: birds with a small plate, common and scientific names, and the number of places and calls, above the mini player and the tab bar" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Species</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/soundscape-atlas/phone-now-playing.webp" data-lightbox="soundscape-atlas" data-alt="Now Playing on a phone in the day theme: a plate of the Brown Cuckoo-Dove calling now, the Boomerang Falls session chart with the current hour highlighted, playback controls and a Sleep timer button"><img src="../assets/project_pics/soundscape-atlas/phone-now-playing-400.webp" srcset="../assets/project_pics/soundscape-atlas/phone-now-playing-400.webp 400w, ../assets/project_pics/soundscape-atlas/phone-now-playing.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Now Playing on a phone in the day theme: a plate of the Brown Cuckoo-Dove calling now, the Boomerang Falls session chart with the current hour highlighted, playback controls and a Sleep timer button" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Now Playing</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/soundscape-atlas/phone-now-playing-dark.webp" data-lightbox="soundscape-atlas" data-alt="The same Now Playing view in the night theme, with light text and controls on a near-black background"><img src="../assets/project_pics/soundscape-atlas/phone-now-playing-dark-400.webp" srcset="../assets/project_pics/soundscape-atlas/phone-now-playing-dark-400.webp 400w, ../assets/project_pics/soundscape-atlas/phone-now-playing-dark.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="The same Now Playing view in the night theme, with light text and controls on a near-black background" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Now Playing, night theme</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="sa-art-title"><div class="project-body">
+          <h2 id="sa-art-title">Species art</h2>
+          <p>Birds are shown with public-domain plates from the 1840s to the 1920s: John Gould’s <cite>Birds of Australia</cite>, via the Fugleramme project, and a few from Mathews’ <cite>Birds of Australia</cite> by Henrik Grønvold. Frogs are shown with watercolour illustrations made for the atlas.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-care-title"><div class="project-body">
+          <h2 id="sa-care-title">Care for this place</h2>
+          <p>Each place links to a local conservation group’s own donation page, for example the Big Scrub Rainforest Conservancy and Southern New England Landcare. The site never handles money.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="sa-how-title"><div class="project-body">
+          <h2 id="sa-how-title">How it works</h2>
+          <p>Long recordings are cut into clock-aligned hours. BirdNET+ V3 identifies birds at a confidence of 0.75 or more and frogs at 0.5 or more, and back-to-back calls are merged into calling bouts.</p>
+          <p>Before an hour is published, it is listened to for human voices. Sensitive species, from the BirdLife and Atlas of Living Australia sensitive lists, are left out where a place is shown exactly. Each session is trimmed by ear at both ends and gets one loudness level, about −26 LUFS, so a quiet night stays quieter than its dawn.</p>
+          <p>Public places, such as reserves, parks and dams, are shown exactly. Private land and other sensitive places are shown only approximately.</p>
+          <p>The site is static JavaScript with no framework, and the map is MapLibre GL with Protomaps vector tiles. It runs on Cloudflare Pages, with Functions and D1 for accounts and comments, and the audio is served from Cloudflare R2.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="sa-role-title"><div class="project-body">
           <h2 id="sa-role-title">My contribution</h2>
-          <p>Soundscape Atlas is my own project. The recordings are my own field recordings from Australia and Germany, and I am building the ingest pipeline, the review tools and the website.</p>
+          <p>Soundscape Atlas is my own project. The recordings are my own field recordings from Australia and Germany, and I built the processing pipeline, the review tools and the website.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="sa-tools-title"><div class="project-body">
         <h2 id="sa-tools-title">Tools and technologies</h2>
-        <div class="tech-list"><span class="tag-pill">Python</span><span class="tag-pill">JavaScript</span><span class="tag-pill">Leaflet</span><span class="tag-pill">Cloudflare Pages and R2</span><span class="tag-pill">ffmpeg</span><span class="tag-pill">BirdNET</span><span class="tag-pill">Bioacoustics</span><span class="tag-pill">Passive acoustic monitoring</span></div>
+        <div class="tech-list"><span class="tag-pill">Python</span><span class="tag-pill">JavaScript</span><span class="tag-pill">MapLibre GL</span><span class="tag-pill">Protomaps</span><span class="tag-pill">Cloudflare Pages, D1 and R2</span><span class="tag-pill">ffmpeg</span><span class="tag-pill">BirdNET+</span><span class="tag-pill">Bioacoustics</span><span class="tag-pill">Passive acoustic monitoring</span></div>
       </div></section>
 
       <section class="project-section" aria-labelledby="sa-links-title"><div class="project-body">
-        <h2 id="sa-links-title">Follow the project</h2>
-        <p>Short updates are posted on the workbench as the work happens.</p>
-        <div class="project-links"><a href="https://github.com/armsto88/soundscape-atlas" target="_blank" rel="noopener noreferrer" class="btn btn--primary">View Soundscape Atlas on GitHub</a><a href="../notes/index.html" class="btn btn--secondary">Read the workbench notes</a></div>
+        <h2 id="sa-links-title">Project links</h2>
+        <p>Listen at soundscapeatlas.com. Short updates are posted on the workbench as the work happens.</p>
+        <div class="project-links"><a href="https://soundscapeatlas.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Visit soundscapeatlas.com</a><a href="https://github.com/armsto88/soundscape-atlas" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">View Soundscape Atlas on GitHub</a><a href="../notes/index.html" class="btn btn--secondary">Read the workbench notes</a></div>
       </div></section>
     </article>
+
+    <div class="lightbox" id="project-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded project image" inert>
+      <div class="lightbox__content"><button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">‹</button><button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">›</button><button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image">×</button><img class="lightbox__image" id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" /><p class="lightbox__counter" id="lightbox-counter" aria-live="polite"></p></div>
+    </div>
 
     <aside class="next-item" aria-labelledby="next-project-title"><div class="project-body"><p class="next-item__label">Next project</p><h2 id="next-project-title"><a href="ecopi.html">ecoPi — autonomous acoustic monitoring →</a></h2><p>OekoFor’s intelligent audio recorder for automated environmental monitoring, with on-device AI species recognition.</p></div></aside>
   </main>

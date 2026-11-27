@@ -1257,6 +1257,10 @@ code {
   line-height: 1.68;
 }
 
+.project-hero__links {
+  margin-top: 1.75rem;
+}
+
 .back-link {
   display: inline-flex;
   min-height: 44px;
@@ -1692,6 +1696,72 @@ code {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+/* Phone screens side by side: five across, three, then two on a phone.
+   The --solo item sits on its own row at two across, so a pair after it stays together. */
+.phone-row {
+  --phone-gap: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100% - 3rem, 1080px);
+  margin: 2.25rem auto 0;
+  gap: 1.75rem var(--phone-gap);
+}
+
+.phone-row__item {
+  flex: 0 0 calc((100% - 4 * var(--phone-gap)) / 5);
+  max-width: 210px;
+  margin: 0;
+}
+
+.phone-row .phone {
+  width: 100%;
+  padding: 6px;
+  border-radius: 26px;
+}
+
+.phone-row .phone::before {
+  display: none;
+}
+
+.phone-row .phone__screen {
+  border-radius: 20px;
+}
+
+.phone-row figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .phone-row__item {
+    flex-basis: calc((100% - 2 * var(--phone-gap)) / 3);
+  }
+}
+
+@media (max-width: 720px) {
+  .phone-row {
+    width: min(100% - 2rem, 1080px);
+  }
+}
+
+@media (max-width: 480px) {
+  .phone-row {
+    --phone-gap: 0.75rem;
+  }
+
+  .phone-row__item {
+    flex-basis: calc((100% - var(--phone-gap)) / 2);
+  }
+
+  .phone-row__item--solo {
+    margin-inline: calc(25% - var(--phone-gap) / 4);
+  }
 }
 
 /* Dashboard showcase: screenshots on a laptop, switched with tabs */
