@@ -840,7 +840,8 @@ code {
   display: contents;
 }
 
-.project-feature__media--bleed img {
+.project-feature__media--bleed img,
+.project-card__media--bleed img {
   padding: 0;
   object-position: left bottom;
 }
