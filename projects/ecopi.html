@@ -16,10 +16,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://tomarmstrong.net/projects/ecopi.html" />
   <meta property="og:site_name" content="Tom Armstrong" />
-  <meta property="og:image" content="https://tomarmstrong.net/assets/project_pics/ecopi/ecopi-dashboard-laptop-og.png" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/project_pics/ecopi/ecopi-laptop-phone-og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The ecoPi monitoring dashboard on a laptop" />
+  <meta property="og:image:alt" content="ecoPi Live on a laptop and a phone: the project overview, with the recorder map blurred, and a detection's spectrogram open for validation" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
@@ -81,20 +81,51 @@
         <div class="showcase" data-showcase>
           <div class="laptop" id="ecopi-dashboard-panel" role="tabpanel" aria-labelledby="ecopi-view-overview">
             <div class="laptop__screen">
-              <a class="laptop__display" href="../assets/project_pics/ecopi/ecopi-dashboard-overview.webp" data-lightbox="ecopi" data-alt="ecoPi dashboard overview with today's detections, recorder status, a recorder map and the week's top species" data-showcase-link>
-                <img src="../assets/project_pics/ecopi/ecopi-dashboard-overview.webp" width="1082" height="854" alt="ecoPi dashboard overview with today's detections, recorder status, a recorder map and the week's top species" decoding="async" data-showcase-image />
+              <a class="laptop__display" href="../assets/project_pics/ecopi/desktop-overview.webp" data-lightbox="ecopi" data-alt="ecoPi Live project overview for NABU Kiebitzland: detections and species today, over 30 days and since the project started, eight of eight recorders active, validation counts, and the recorder map, blurred here to keep the recorder locations private" data-showcase-link>
+                <img src="../assets/project_pics/ecopi/desktop-overview.webp" width="1600" height="1000" alt="ecoPi Live project overview for NABU Kiebitzland: detections and species today, over 30 days and since the project started, eight of eight recorders active, validation counts, and the recorder map, blurred here to keep the recorder locations private" decoding="async" data-showcase-image />
               </a>
             </div>
             <div class="laptop__base" aria-hidden="true"></div>
           </div>
           <div class="showcase__tabs" role="tablist" aria-label="Dashboard views">
-            <button type="button" role="tab" id="ecopi-view-overview" aria-selected="true" aria-controls="ecopi-dashboard-panel" tabindex="0" data-src="../assets/project_pics/ecopi/ecopi-dashboard-overview.webp" data-alt="ecoPi dashboard overview with today's detections, recorder status, a recorder map and the week's top species" data-caption="Today’s detections, most active species and species richness, recorder status and a map of every device, with the week’s most active species below.">Overview</button>
-            <button type="button" role="tab" id="ecopi-view-matrix" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/ecopi-dashboard-matrix.webp" data-alt="ecoPi detection matrix shading each species by detection count per recorder" data-caption="A heatmap of every species against time, filterable by species, time range or recorder; each cell leads straight to its detections and audio.">Detection matrix</button>
-            <button type="button" role="tab" id="ecopi-view-activity" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/ecopi-dashboard-activity.webp" data-alt="ecoPi activity view plotting detections of each species across the season" data-caption="Detection activity for a species over the season, per recorder or across the project, to spot migration windows, breeding periods and unexpected peaks.">Activity</button>
-            <button type="button" role="tab" id="ecopi-view-validation" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/ecopi-dashboard-validation.webp" data-alt="ecoPi validation view with spectrogram, audio player and detection status" data-caption="Spectrogram and audio beside each detection: mark it confirmed, false or uncertain, and correct the species or add ones the AI model missed.">Validation</button>
+            <button type="button" role="tab" id="ecopi-view-overview" aria-selected="true" aria-controls="ecopi-dashboard-panel" tabindex="0" data-src="../assets/project_pics/ecopi/desktop-overview.webp" data-alt="ecoPi Live project overview for NABU Kiebitzland: detections and species today, over 30 days and since the project started, eight of eight recorders active, validation counts, and the recorder map, blurred here to keep the recorder locations private" data-caption="The project at a glance: detections, species and the top species today, over 30 days and since the start, the recorders reporting in, validation progress, and every recorder on a map (blurred here).">Overview</button>
+            <button type="button" role="tab" id="ecopi-view-activity" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/desktop-activity.webp" data-alt="ecoPi Live activity view: the most detected species of the last seven days, from Common Reed Bunting and Water Pipit down, each with a photo, its detections laid out across each day, and a total" data-caption="The most detected species of the past week, each with its detections laid out across the days. The date range, species and filters can all be changed.">Activity</button>
+            <button type="button" role="tab" id="ecopi-view-matrix" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/desktop-matrix.webp" data-alt="ecoPi Live detection matrix: species in rows and recorders one to eight in columns, each cell shaded by its number of detections over the last seven days" data-caption="A matrix of species against recorders, shaded by detection count, filterable by date range, species and recorder.">Matrix</button>
+            <button type="button" role="tab" id="ecopi-view-phenology" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/desktop-phenology.webp" data-alt="Phenology chart for Northern Lapwing: every recording from May to August placed by date and time of day, the ones with a detection marked, and the sunrise and sunset times drawn as lines" data-caption="Phenology for one species, here Northern Lapwing: every recording placed by date and time of day, the ones with a detection marked, against sunrise and sunset.">Phenology</button>
+            <button type="button" role="tab" id="ecopi-view-validation" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/desktop-validation.webp" data-alt="Validation of a Northern Lapwing detection: a five-second spectrogram with the detected call highlighted, playback controls, buttons to mark it confirmed, false, uncertain or not validated, and the detection's status below" data-caption="Spectrogram and audio for each detection: mark it confirmed, false or uncertain, add a species the AI model missed, flag it or leave a comment.">Validation</button>
+            <button type="button" role="tab" id="ecopi-view-recorder" aria-selected="false" aria-controls="ecopi-dashboard-panel" tabindex="-1" data-src="../assets/project_pics/ecopi/desktop-recorder.webp" data-alt="Recorder detail for ecoPi 1: time since the last session, the next session, voltage, untransmitted recordings and media, free disk and CPU temperature, above 30-day charts of voltage and untransmitted recordings" data-caption="One recorder’s condition, from voltage and free disk to recordings not yet sent, with its voltage and transmission backlog over the last 30 days.">Recorder health</button>
           </div>
-          <p class="showcase__caption" aria-live="polite" data-showcase-caption>Today’s detections, most active species and species richness, recorder status and a map of every device, with the week’s most active species below.</p>
-          <p class="showcase__credit">Dashboard screens as published on <a href="https://ecopi.de/" target="_blank" rel="noopener noreferrer">ecopi.de</a>.</p>
+          <p class="showcase__caption" aria-live="polite" data-showcase-caption>The project at a glance: detections, species and the top species today, over 30 days and since the start, the recorders reporting in, validation progress, and every recorder on a map (blurred here).</p>
+          <p class="showcase__credit">Screens from ecoPi Live with the NABU Kiebitzland project on 30 November 2026. The map is blurred to keep the recorder locations private. Basemap powered by Esri; map data © OpenStreetMap contributors, Microsoft, Esri Community Maps contributors, map layer by Esri.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="ecopi-phone-title">
+        <div class="project-body">
+          <h2 id="ecopi-phone-title">On a phone</h2>
+          <p>On a phone, the dashboard switches to a layout of its own: a tab bar along the bottom and lists in place of tables, for a quick look at a project, a check of the recorders, and validating detections.</p>
+        </div>
+        <div class="phone-row">
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/ecopi/phone-project.webp" data-lightbox="ecopi" data-alt="ecoPi Live on a phone: the NABU Kiebitzland project with detections, species and the top species today, over 30 days and since the project started, above the tab bar"><img src="../assets/project_pics/ecopi/phone-project-400.webp" srcset="../assets/project_pics/ecopi/phone-project-400.webp 400w, ../assets/project_pics/ecopi/phone-project.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="ecoPi Live on a phone: the NABU Kiebitzland project with detections, species and the top species today, over 30 days and since the project started, above the tab bar" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Project</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/ecopi/phone-status.webp" data-lightbox="ecopi" data-alt="Recorder status on a phone: the eight recorders as a list with time since the last session, voltage and free disk, and ecoPi 5 flagged for low voltage"><img src="../assets/project_pics/ecopi/phone-status-400.webp" srcset="../assets/project_pics/ecopi/phone-status-400.webp 400w, ../assets/project_pics/ecopi/phone-status.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Recorder status on a phone: the eight recorders as a list with time since the last session, voltage and free disk, and ecoPi 5 flagged for low voltage" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Recorder status</figcaption>
+          </figure>
+          <figure class="phone-row__item phone-row__item--solo">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/ecopi/phone-species.webp" data-lightbox="ecopi" data-alt="Greylag Goose on a phone: detections and recorders with detections today, over seven days and since the project started, its strongest month, when it was last heard and on how many days in a row"><img src="../assets/project_pics/ecopi/phone-species-400.webp" srcset="../assets/project_pics/ecopi/phone-species-400.webp 400w, ../assets/project_pics/ecopi/phone-species.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Greylag Goose on a phone: detections and recorders with detections today, over seven days and since the project started, its strongest month, when it was last heard and on how many days in a row" loading="lazy" decoding="async" /></a></div>
+            <figcaption>A species</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/ecopi/phone-validate.webp" data-lightbox="ecopi" data-alt="Validation list on a phone: species with detections still open for review and their counts, with filters for open, confirmed, false and uncertain"><img src="../assets/project_pics/ecopi/phone-validate-400.webp" srcset="../assets/project_pics/ecopi/phone-validate-400.webp 400w, ../assets/project_pics/ecopi/phone-validate.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Validation list on a phone: species with detections still open for review and their counts, with filters for open, confirmed, false and uncertain" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Species to validate</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/ecopi/phone-spectrogram.webp" data-lightbox="ecopi" data-alt="A Greylag Goose detection on a phone: the spectrogram with the detection highlighted, playback, and buttons to mark it confirmed, false, uncertain or not validated"><img src="../assets/project_pics/ecopi/phone-spectrogram-400.webp" srcset="../assets/project_pics/ecopi/phone-spectrogram-400.webp 400w, ../assets/project_pics/ecopi/phone-spectrogram.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="A Greylag Goose detection on a phone: the spectrogram with the detection highlighted, playback, and buttons to mark it confirmed, false, uncertain or not validated" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Validating a detection</figcaption>
+          </figure>
         </div>
       </section>
 
