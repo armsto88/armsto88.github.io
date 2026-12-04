@@ -220,49 +220,59 @@
         </div>
         <div class="log">
           <div class="log__group">
-            <h3 class="log__month"><time datetime="2026-11">November 2026</time></h3>
+            <h3 class="log__month"><time datetime="2026-12">December 2026</time></h3>
             <ol class="log__projects">
               <li class="log__project-group" data-accent="1">
-                <p class="log__project">Soundscape Atlas</p>
+                <p class="log__project">Auris</p>
                 <ol class="log__entries">
                   <li class="log__entry" data-category="project-update">
                     <div class="log__text">
-                      <h4 class="log__title"><a href="notes/soundscape-atlas-getting-ready-for-real-recordings.html">Soundscape Atlas — Getting Ready for Real Recordings</a></h4>
-                      <ul class="log__highlights"><li>First region processed: 20 recordings cut into 313 hourly segments, none published yet</li><li>BirdNET+ V3 on a 20-hour test: 8,532 detections at 25 % or more, 2,991 kept with separate cut-offs for birds (75 %) and frogs (50 %)</li><li>I checked 147 clips by ear: 125 right, 16 wrong, 6 unsure</li><li>With real data in it, I decided the whole interface needs redesigning</li></ul>
+                      <h4 class="log__title"><a href="notes/auris-routed-reviewed-and-out-for-assembly.html">Auris — Routed, Reviewed and Out for Assembly</a></h4>
+                      <ul class="log__highlights"><li>Routed on four layers: 376 parts, 2,415 tracks and 579 vias, with a clean design-rule check</li><li>Two independent reviews of the antenna feed, converters, battery path and audio: one copper-only change before ordering</li><li>Gerbers, assembly parts list and pick-and-place file made and sent to JLCPCB: 310 parts to be placed by machine</li><li>Nothing built or measured yet: the first boards have not arrived</li></ul>
                     </div>
                   </li>
                 </ol>
               </li>
               <li class="log__project-group" data-accent="2">
-                <p class="log__project">Auris</p>
+                <p class="log__project">FieldMesh</p>
                 <ol class="log__entries">
                   <li class="log__entry" data-category="project-update">
                     <div class="log__text">
-                      <h4 class="log__title"><a href="notes/auris-layout-begins-and-the-front-end-changes.html">Auris — Layout Begins, and the Front End Changes</a></h4>
-                      <ul class="log__highlights"><li>Rev A board: 80 × 105 mm, four layers, every part on the top side, serviced with the lid off</li><li>Scripted placement took eight passes, then I switched to placing the parts by hand</li><li>Audio front end: one TLV320ADC5140 for up to four matched microphones, replacing the PCM1863</li><li>Not measured yet: the converter's noise at the input setting I use</li></ul>
+                      <h4 class="log__title"><a href="notes/fieldnode-updates-through-the-hub.html">FieldNode — Updates Through the Hub</a></h4>
+                      <ul class="log__highlights"><li>A node installs a new version over a short-lived Wi-Fi network from its hub: one node per sync, about 11 s a turn</li><li>A bad signature and an image for the other board are refused, and a download cut by a power loss carries on</li><li>A new version is kept only once the node's next sync reaches the hub; otherwise it is undone, and given up on after three undos</li><li>Two V4 nodes updated on their own batteries, with the hub's power cut twice while the card wrote the image</li></ul>
                     </div>
                   </li>
                   <li class="log__entry" data-category="project-update">
                     <div class="log__text">
-                      <h4 class="log__title"><a href="notes/auris-two-reviews-and-a-frozen-schematic.html">Auris — Two Reviews and a Frozen Schematic</a></h4>
-                      <ul class="log__highlights"><li>All four sheets (power, audio, LTE, MCU) captured in EasyEDA Pro and checked part by part against the design files</li><li>First review: 2 blockers, 9 must-fix, 33 should-fix. Second, independent review: no blockers, 2 must-fix</li><li>Schematic frozen at 346 parts and tagged, so layout starts from a fixed baseline</li><li>Still nothing built or measured: every number so far is from a datasheet or a calculation</li></ul>
+                      <h4 class="log__title"><a href="notes/fieldhub-sixteen-nodes.html">FieldHub — Sixteen Nodes</a></h4>
+                      <ul class="log__highlights"><li>A hub refuses a 17th node with 'Hub full (16 nodes)', and removing a node frees its place</li><li>The node list would have filled the settings storage at about five nodes; it now has its own flash partition, 71 % free at 16 nodes</li><li>Acceptance run: 16 nodes on one hub, 11 with radios, about 16 hours and 54 syncs, and every reading arrived exactly once</li><li>Not yet with 16 real radios: the drain for 16 is projected at about 85 s at most</li></ul>
                     </div>
                   </li>
                 </ol>
               </li>
               <li class="log__project-group" data-accent="3">
+                <p class="log__project">Soundscape Atlas</p>
+                <ol class="log__entries">
+                  <li class="log__entry" data-category="project-update">
+                    <div class="log__text">
+                      <h4 class="log__title"><a href="notes/soundscape-atlas-listeners-help-check.html">Soundscape Atlas — Listeners Help Check the Detections</a></h4>
+                      <ul class="log__highlights"><li>Help check: listeners hear rounds of 10 short clips and answer Yes, No or Not sure</li><li>A species gets its own cut-off only from 30 checks at 2 or more places, and a check can no longer hide a species</li><li>A session summary appears only once checked species cover 80 % of its calling time</li><li>238 calls marked as checked by ear; 94 to 97 species, with the first mammals</li></ul>
+                    </div>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+          </div>
+          <div class="log__group">
+            <h3 class="log__month"><time datetime="2026-11">November 2026</time></h3>
+            <ol class="log__projects">
+              <li class="log__project-group" data-accent="2">
                 <p class="log__project">FieldMesh</p>
                 <ol class="log__entries">
                   <li class="log__entry" data-category="project-update">
                     <div class="log__text">
-                      <h4 class="log__title"><a href="notes/fieldhub-first-updates-over-the-mobile-network.html">FieldHub — First Updates Over the Mobile Network</a></h4>
-                      <ul class="log__highlights"><li>Signed releases reached the bench hub over the mobile network and installed</li><li>A wrong signature and an older release are refused, and a new version that can't reach the server is undone and reported</li><li>A power cut at about 950 KB continued from 524,288 bytes, fetched the rest and passed its check</li><li>Next: the same for nodes, through the hub</li></ul>
-                    </div>
-                  </li>
-                  <li class="log__entry" data-category="project-update">
-                    <div class="log__text">
-                      <h4 class="log__title"><a href="notes/fieldhub-uploading-from-the-sd-card.html">FieldHub — Uploading From the SD Card</a></h4>
-                      <ul class="log__highlights"><li>Uploads now read from the SD card, oldest first, and the card remembers where it stopped</li><li>Bench: 1,048 readings went up in 24 requests, each stored exactly once and in order</li><li>A full card removes its oldest month only after that wake's upload, and counts what it removed</li><li>A card from another hub keeps its old readings off the upload, and the hub says so</li></ul>
+                      <h4 class="log__title"><a href="notes/fieldhub-38-hours-offline-and-seven-power-cuts.html">FieldHub — 38 Hours Offline, Seven Power Cuts</a></h4>
+                      <ul class="log__highlights"><li>38 hours without a mobile connection: about 9,000 readings queued safely on the SD card</li><li>Seven power cuts, six during sync drains and one mid-upload: the card was clean every time and no acknowledged reading was missing</li><li>After the SIM went back, the backlog uploaded in about two hours, and every reading on the card is in the backend exactly once</li><li>A cut upload carried on from the exact byte</li></ul>
                     </div>
                   </li>
                 </ol>

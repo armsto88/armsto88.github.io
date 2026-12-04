@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auris — Routed, Reviewed and Out for Assembly | Tom Armstrong</title>
+  <meta name="description" content="The Auris rev A board is fully routed with a clean design-rule check, two independent reviews of its critical areas are behind it, and its fabrication files and assembly order are with JLCPCB. Nothing has been built or measured yet." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/auris-routed-reviewed-and-out-for-assembly.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="Auris — Routed, Reviewed and Out for Assembly | Tom Armstrong" />
+  <meta property="og:description" content="The Auris rev A board is fully routed with a clean design-rule check, two independent reviews of its critical areas are behind it, and its fabrication files and assembly order are with JLCPCB. Nothing has been built or measured yet." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/auris-routed-reviewed-and-out-for-assembly.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Auris — Routed, Reviewed and Out for Assembly",
+    "description": "The Auris rev A board is fully routed with a clean design-rule check, two independent reviews of its critical areas are behind it, and its fabrication files and assembly order are with JLCPCB. Nothing has been built or measured yet.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/auris-routed-reviewed-and-out-for-assembly.html",
+    "keywords": [
+      "auris",
+      "hardware",
+      "pcb",
+      "layout"
+    ],
+    "datePublished": "2026-12"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>Auris — Routed, Reviewed and Out for Assembly</h1>
+        <p class="article-header__intro">The Auris rev A board is fully routed with a clean design-rule check, two independent reviews of its critical areas are behind it, and its fabrication files and assembly order are with JLCPCB. Nothing has been built or measured yet.</p>
+        <div class="article-meta"><time datetime="2026-12">Dec 2026</time><span>Auris</span><span>2 min read</span><span>auris, hardware, pcb, layout</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Routing went block by block. The microSD and the modem came first, then the power and the charger, and then the audio front end in seven batches on 27 November. Layer 2 stays an unbroken ground plane, the tracks are on the outer layers, and layer 3 carries only power pours. By the end of 27 November the board was routed on four layers and the design-rule check reported nothing. The final board has 376 parts, 2,415 tracks and 579 vias.</p>
+<p>Before ordering, two independent reviews went through the four areas that need a layout engineer's eye: the antenna feed, the switching converters, the battery's current path and the analog audio. The first found no blockers, four medium findings and eight low ones. The second was written without opening the first, and it said the board could be ordered after one copper-only change. The charger's ground pin was a thin track to a copper island with one via 3 mm away, and now connects properly to the ground plane. I also added three vias under the modem supply converter's exposed pad. The antenna line computes to about 52 Ω as poured, over an unbroken ground plane with a via fence, which is a field-solver figure and not a measurement. The remaining findings, such as lower-resistance switch transistors and a couple of capacitors closer to their pins, are on the list for rev B.</p>
+<p>On 29 November I exported the Gerbers, the assembly parts list and the pick-and-place file. They cover 310 parts for machine placement, with the 50 test pads and 16 not-fitted parts left out. A script checks every part code against the schematic's lists and JLCPCB's stock, and JLCPCB's own match found every line. I added an AURIS wordmark on both sides, and a V1 mark. The order went to JLCPCB with assembly. This week their engineer asked me to confirm the USB-C connector's polarity before starting. Its pin 1 sits on the right pad in their picture, and the board wires the connector's two rows symmetrically, so even a half-turn would still work.</p>
+<p>The boards haven't arrived, so nothing has been built or measured. The first board is where I will measure the audio noise, and where the simulated power-path waveforms get compared with real ones.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="fieldnode-updates-through-the-hub.html">FieldNode — Updates Through the Hub →</a></h2>
+        <p>Nodes can now be updated through their hub. A signed release goes to the hub, which offers it to each node in a sync, and a bad version is undone. Two V4 nodes updated on their own batteries, with power cuts on the hub&#x27;s card on the way.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

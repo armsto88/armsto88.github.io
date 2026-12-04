@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldNode — Updates Through the Hub | Tom Armstrong</title>
+  <meta name="description" content="Nodes can now be updated through their hub. A signed release goes to the hub, which offers it to each node in a sync, and a bad version is undone. Two V4 nodes updated on their own batteries, with power cuts on the hub&#x27;s card on the way." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldnode-updates-through-the-hub.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldNode — Updates Through the Hub | Tom Armstrong" />
+  <meta property="og:description" content="Nodes can now be updated through their hub. A signed release goes to the hub, which offers it to each node in a sync, and a bad version is undone. Two V4 nodes updated on their own batteries, with power cuts on the hub&#x27;s card on the way." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldnode-updates-through-the-hub.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldNode — Updates Through the Hub",
+    "description": "Nodes can now be updated through their hub. A signed release goes to the hub, which offers it to each node in a sync, and a bad version is undone. Two V4 nodes updated on their own batteries, with power cuts on the hub's card on the way.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldnode-updates-through-the-hub.html",
+    "keywords": [
+      "fieldnode",
+      "fieldhub",
+      "firmware",
+      "ota",
+      "updates"
+    ],
+    "datePublished": "2026-12"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldNode — Updates Through the Hub</h1>
+        <p class="article-header__intro">Nodes can now be updated through their hub. A signed release goes to the hub, which offers it to each node in a sync, and a bad version is undone. Two V4 nodes updated on their own batteries, with power cuts on the hub&#x27;s card on the way.</p>
+        <div class="article-meta"><time datetime="2026-12">Dec 2026</time><span>FieldMesh</span><span>2 min read</span><span>fieldnode, fieldhub, firmware, ota, updates</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Hubs have updated themselves over the mobile network since 22 November. Nodes had none of that. Nothing could send them an image, they couldn't go back from a bad version although they told the hub they could, and every build called itself 0.1.0. Now a signed node release goes to the hub, which fetches it onto its SD card in 512 KiB pieces, continued across wakes, and offers it to each node in a sync.</p>
+<p>After the radio window, the node joins a temporary Wi-Fi network the hub opens, fetches the release's description, signature and the image for its own board over plain HTTP, checks them and installs into the spare slot. I wrote a small HTTP client for it, because the standard one pulled in 178 KB of TLS. A turn takes about 11 s, and nodes take turns one per sync, so each node needs one 18-minute sync from offer to kept. The update code added about 52 KB to a node image.</p>
+<p>A new version is kept only once the node's next sync reaches the hub. If it doesn't, or the node restarts on trial, the version is undone, tried again from the spare slot without another download, and given up on after the third undo. On the bench every case ran on both a V3 and a V4 node. A bad signature and an image for the other board were refused. With the hub's power cut 6 s into a download, the node kept its schedule. A version whose sync missed the hub was undone, tried again and kept. The bench also found a bug of mine: the hub sent the start message after it had removed its receive handler, so the node's reply was lost.</p>
+<p>On 3 December two V4 nodes, off USB and on their own batteries, took an update while I cut the hub's power twice. The first cut came 20 s into the image's first request and the second just after the image's second request ended, around the hash check and rename. The card was clean each time. After the first cut an empty partial file was left and the image was fetched again from the start, and both nodes kept the new version, one turn per sync. Each radio was on for about 10 to 12 s, which I estimate at about 0.4 mAh of a 5,200 mAh pack. That is an estimate, not a measurement.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="soundscape-atlas-listeners-help-check.html">Soundscape Atlas — Listeners Help Check the Detections →</a></h2>
+        <p>BirdNET makes mistakes, and I can&#x27;t check every detection myself. The atlas now has a Help check page where listeners judge short clips. A species only gets its own cut-off when enough checks agree, and the first mammals are on the site after I checked their calls by ear.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

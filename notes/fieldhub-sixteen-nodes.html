@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldHub — Sixteen Nodes | Tom Armstrong</title>
+  <meta name="description" content="A FieldHub now holds 16 nodes and refuses a 17th. Getting there meant moving the node list out of the settings storage, which would have filled at about five nodes. An acceptance run with 16 nodes, 11 of them real radios, ran for about 16 hours and every reading arrived once." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldhub-sixteen-nodes.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldHub — Sixteen Nodes | Tom Armstrong" />
+  <meta property="og:description" content="A FieldHub now holds 16 nodes and refuses a 17th. Getting there meant moving the node list out of the settings storage, which would have filled at about five nodes. An acceptance run with 16 nodes, 11 of them real radios, ran for about 16 hours and every reading arrived once." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldhub-sixteen-nodes.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldHub — Sixteen Nodes",
+    "description": "A FieldHub now holds 16 nodes and refuses a 17th. Getting there meant moving the node list out of the settings storage, which would have filled at about five nodes. An acceptance run with 16 nodes, 11 of them real radios, ran for about 16 hours and every reading arrived once.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldhub-sixteen-nodes.html",
+    "keywords": [
+      "fieldhub",
+      "fieldnode",
+      "firmware",
+      "scaling"
+    ],
+    "datePublished": "2026-12"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldHub — Sixteen Nodes</h1>
+        <p class="article-header__intro">A FieldHub now holds 16 nodes and refuses a 17th. Getting there meant moving the node list out of the settings storage, which would have filled at about five nodes. An acceptance run with 16 nodes, 11 of them real radios, ran for about 16 hours and every reading arrived once.</p>
+        <div class="article-meta"><time datetime="2026-12">Dec 2026</time><span>FieldMesh</span><span>2 min read</span><span>fieldhub, fieldnode, firmware, scaling</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>I set 16 nodes as the most one hub takes, and the hub didn't hold that limit. The 17th node ever set up was refused with only "Failed / not saved", even after others had been removed, because a removed node's slot was never freed. A hub now refuses a 17th with "Hub full (16 nodes)", and removing a node frees its place.</p>
+<p>Measuring first found a bigger problem. A node costs about 31 entries of the hub's settings storage, which holds 630, and the hub's own settings take about 322. Four nodes already used 451 entries, so today's firmware held about five nodes and a 16-node run was impossible. The node list now has its own 64 KB flash partition, and the hub moves its list across once at its first start on the new firmware. Each hub needs one cable flash to get the new table. With 16 nodes the new partition is still 71 % free.</p>
+<p>Two more things changed to make 16 realistic. The sync drain now runs until every node is empty, one short turn each and then one node after another, with the order rotating from sync to sync. I measured 0.29 s a reading with four nodes and 0.18 s with eleven, so 16 nodes with 18 readings each should take at most about 85 s. And each node now keeps its readings in a file in its own flash area, which holds at least two full syncs, where the old store held only about three readings more than one sync brings.</p>
+<p>For the acceptance run I put 16 nodes on one hub. Eleven were real radios: eight real nodes, two V4 and six V3, and three stand-in boards running the real firmware with made-up readings. The other five were made-up entries written into the node list by a bench-only build. The radios recorded every minute and synced every 18 minutes. It ran for about 16 hours and 54 syncs, until the batteries went flat, instead of the planned 24. Every sequence number arrived in the backend once, with no skip or repeat. Five V3 nodes missed 50 recording minutes between them as their batteries ran low, with no gap in their sequence numbers; both V4s took every minute.</p>
+<p>Eleven radios are not sixteen. The nodes' listening time per sync wasn't measured, and the 16-node drain time is a projection from the measured rate. A run with 16 real radios is still to do.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="fieldhub-38-hours-offline-and-seven-power-cuts.html">FieldHub — 38 Hours Offline, Seven Power Cuts →</a></h2>
+        <p>I took the SIM out of a FieldHub with four nodes syncing and left it for 38 hours, then cut its power seven times mid-write. Nothing the hub had acknowledged was missing from the SD card, and about 9,000 queued readings reached the backend exactly once.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

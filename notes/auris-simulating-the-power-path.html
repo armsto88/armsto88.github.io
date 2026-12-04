@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auris — Simulating the Power Path | Tom Armstrong</title>
+  <meta name="description" content="Before ordering boards I simulated Auris&#x27;s power path from the schematic files. It found three problems that datasheet arithmetic missed: a surge above a part&#x27;s rating, a switch that snapped on and a modem start-up that could reset the processor. None is measured yet." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/auris-simulating-the-power-path.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="Auris — Simulating the Power Path | Tom Armstrong" />
+  <meta property="og:description" content="Before ordering boards I simulated Auris&#x27;s power path from the schematic files. It found three problems that datasheet arithmetic missed: a surge above a part&#x27;s rating, a switch that snapped on and a modem start-up that could reset the processor. None is measured yet." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/auris-simulating-the-power-path.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-11" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Auris — Simulating the Power Path",
+    "description": "Before ordering boards I simulated Auris's power path from the schematic files. It found three problems that datasheet arithmetic missed: a surge above a part's rating, a switch that snapped on and a modem start-up that could reset the processor. None is measured yet.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/auris-simulating-the-power-path.html",
+    "keywords": [
+      "auris",
+      "hardware",
+      "power",
+      "simulation"
+    ],
+    "datePublished": "2026-11"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>Auris — Simulating the Power Path</h1>
+        <p class="article-header__intro">Before ordering boards I simulated Auris&#x27;s power path from the schematic files. It found three problems that datasheet arithmetic missed: a surge above a part&#x27;s rating, a switch that snapped on and a modem start-up that could reset the processor. None is measured yet.</p>
+        <div class="article-meta"><time datetime="2026-11">Nov 2026</time><span>Auris</span><span>2 min read</span><span>auris, hardware, power, simulation</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Auris's power path has to do several awkward things. It takes a 6, 9 or 12 V solar panel, charges a single lithium-ion cell safely, and then starts an LTE modem that pulls a few amps. Datasheet arithmetic can't say how those parts behave in the first millisecond, so I set up a circuit simulation (ngspice) for them. The circuit comes from the schematic files and not from a redrawn copy, and a run refuses to start if the schematic no longer matches. Every result is marked as simulated, and bench data replaces it once the first board exists.</p>
+<p>The first problem was at the panel input. A 1 kV surge through 42 Ω while charging drove the original 200 W clamp diode to about 73 V. That is above the 60 V rating of the protection transistors and the 65 V rating of the controller behind them. A 600 W part of the same voltage class holds it at about 56 V. The clamp's model is fitted to the slower 10/1000 µs datasheet figure, so its response to a fast surge is an extrapolation.</p>
+<p>The second was the main power switch. As drawn, it turned on in about a microsecond. The battery's ceramic capacitors shared their charge with the rest of the board through it, so the battery rail dipped to about 0.6 of the battery voltage on every wake, below the charger's under-voltage lockout, with a 37 A pulse through a transistor rated for 27 A. A soft start of a few passive parts cuts the battery's peak to 1.6 A or less and brings the rail up in 9 to 13 ms. Checking that fix found a second fault in it: the slow gate turned the switch off over about 140 ms, long enough for the processor's supply to sag and restart three times. A diode and a smaller resistor turn it off in 16 to 19 ms.</p>
+<p>The third was the modem. Its supply converter charges about 690 µF at its full 3.5 to 4.5 A current limit and cannot be slowed. The start-up drew about 4 A for about 0.6 ms through about 0.3 Ω of pack and board, and the processor's supply dropped out unless the battery was nearly full, above 3.7 V. A diode that pre-charges the modem rail and a low-resistance polymer capacitor bring the floor to 3.3 V, or 3.2 V in the cold, and the firmware will start the modem only above 3.3 V.</p>
+<p>None of this is measured. The simulator has no model of the charger's own start-up, so a load stands in for it. These runs are the expected waveforms for the rev A bench: when the board arrives, I will compare the measurements with them and correct the models.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="soundscape-atlas-getting-ready-for-real-recordings.html">Soundscape Atlas — Getting Ready for Real Recordings →</a></h2>
+        <p>Soundscape Atlas, my map-based listening archive for long field recordings, is being prepared for its first real data. The first region is processed, BirdNET detections are in, and I checked 147 clips by ear. Nothing is public yet, and the interface is being redesigned.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
