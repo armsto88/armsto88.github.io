@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auris — First Board Brought Up | Tom Armstrong</title>
+  <meta name="description" content="The first Auris rev A boards arrived on 15 December, and board 1 passed every bring-up test the same day, from programming over its own USB port to LTE. Without microphones yet, the audio front end measured at or inside its estimates." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/auris-first-board-brought-up.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="Auris — First Board Brought Up | Tom Armstrong" />
+  <meta property="og:description" content="The first Auris rev A boards arrived on 15 December, and board 1 passed every bring-up test the same day, from programming over its own USB port to LTE. Without microphones yet, the audio front end measured at or inside its estimates." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/auris-first-board-brought-up.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Auris — First Board Brought Up",
+    "description": "The first Auris rev A boards arrived on 15 December, and board 1 passed every bring-up test the same day, from programming over its own USB port to LTE. Without microphones yet, the audio front end measured at or inside its estimates.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/auris-first-board-brought-up.html",
+    "keywords": [
+      "auris",
+      "hardware",
+      "bring-up",
+      "audio"
+    ],
+    "datePublished": "2026-12"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>Auris — First Board Brought Up</h1>
+        <p class="article-header__intro">The first Auris rev A boards arrived on 15 December, and board 1 passed every bring-up test the same day, from programming over its own USB port to LTE. Without microphones yet, the audio front end measured at or inside its estimates.</p>
+        <div class="article-meta"><time datetime="2026-12">Dec 2026</time><span>Auris</span><span>2 min read</span><span>auris, hardware, bring-up, audio</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>The first two rev A boards arrived on 15 December. The part I was least sure of was programming: the board uses the ESP32-S3's built-in USB instead of a separate programmer, and that interface hadn't had much review. It worked first time. The board came up as a USB serial device and took firmware at 1.46 Mbit/s with automatic reset, without the boot button. I have no bench supply, scope or meter, so every number below comes from the board's own converters: the audio converter, the charger and the ESP32.</p>
+<p>Board 1 passed all seven bring-up tests. The processor and Wi-Fi work. The charger reports a 3.77 V battery with no faults. The real-time clock started, and the microSD card wrote, read back and verified at 20 and 40 MHz. The LTE modem registered on its network in 9 s, and the switched battery rail stayed above 3.68 V while it did. The power latch holds the board on, and the clock's alarm switched it on on time. One test needed a fix: the audio converter changed its data on the same clock edge the ESP32 samples on, so the four-channel frames were misaligned. Flipping the bit-clock polarity fixed it.</p>
+<p>Then the audio front end, still with no microphones. At the 20 kΩ input setting, whose noise TI doesn't publish, the input-referred noise is 3.92 µV A-weighted at +30 dB gain, inside my estimate of 2.5 to 4 µV. The four channels agree within 2 %, the bias switches each drive only their own channel with steps matching within 0.4 dB, and there was no measurable interference from the processor, the SD card, Wi-Fi or LTE. With the microphone's datasheet figures, that points to about 19 dBA of system self-noise on the direct path and about 15 dBA through the preamp. Those are estimates until microphones are on. One finding contradicts the datasheet: the converter's digital high-pass isn't off by default as documented but a 12 Hz filter. Recordings use that 12 Hz setting anyway, so nothing changes for them.</p>
+<p>Two small annoyances. The battery pack's plug had the opposite polarity to the board's connector, again, so I re-pinned it. And there are no microphones yet because I don't have the mating connectors; they are on order, and a more common connector is on the list for rev B. Board 2, recording with microphones, sleep current and rail ripple are still to test.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="auris-routed-reviewed-and-out-for-assembly.html">Auris — Routed, Reviewed and Out for Assembly →</a></h2>
+        <p>The Auris rev A board is fully routed with a clean design-rule check, two independent reviews of its critical areas are behind it, and its fabrication files and assembly order are with JLCPCB. Nothing has been built or measured yet.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

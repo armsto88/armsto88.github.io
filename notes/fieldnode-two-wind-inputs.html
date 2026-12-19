@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldNode — Two Wind Inputs | Tom Armstrong</title>
+  <meta name="description" content="A Node V4 can now measure wind at two places, for example at two heights, on its two cup-anemometer inputs. The rework also fixed a counting fault that read wind 12–19 % high at 7–12 m/s. Meanwhile the demo kit is getting batteries, solar panels and pipe mounts." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/notes/fieldnode-two-wind-inputs.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Tom Armstrong — workbench notes" href="feed.xml" />
+  <meta property="og:title" content="FieldNode — Two Wind Inputs | Tom Armstrong" />
+  <meta property="og:description" content="A Node V4 can now measure wind at two places, for example at two heights, on its two cup-anemometer inputs. The rework also fixed a counting fault that read wind 12–19 % high at 7–12 m/s. Meanwhile the demo kit is getting batteries, solar panels and pipe mounts." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/notes/fieldnode-two-wind-inputs.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <meta property="article:published_time" content="2026-12" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "FieldNode — Two Wind Inputs",
+    "description": "A Node V4 can now measure wind at two places, for example at two heights, on its two cup-anemometer inputs. The rework also fixed a counting fault that read wind 12–19 % high at 7–12 m/s. Meanwhile the demo kit is getting batteries, solar panels and pipe mounts.",
+    "author": {
+      "@type": "Person",
+      "name": "Tom Armstrong",
+      "url": "https://tomarmstrong.net/"
+    },
+    "mainEntityOfPage": "https://tomarmstrong.net/notes/fieldnode-two-wind-inputs.html",
+    "keywords": [
+      "fieldnode",
+      "firmware",
+      "wind",
+      "sensors"
+    ],
+    "datePublished": "2026-12"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav__inner">
+      <a href="../index.html" class="nav__logo">
+        <img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" />
+        <span>Tom Armstrong</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span class="nav__toggle-lines" aria-hidden="true">
+          <span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span>
+        </span>
+      </button>
+      <ul class="nav__links" id="primary-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li>
+        <li><a href="../cv.html">Experience</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="article-header">
+      <div class="article-body">
+        <a href="index.html" class="back-link">All workbench notes</a>
+        <p class="article-kicker"><span class="note-type" data-note-type="project-update">Project update</span></p>
+        <h1>FieldNode — Two Wind Inputs</h1>
+        <p class="article-header__intro">A Node V4 can now measure wind at two places, for example at two heights, on its two cup-anemometer inputs. The rework also fixed a counting fault that read wind 12–19 % high at 7–12 m/s. Meanwhile the demo kit is getting batteries, solar panels and pipe mounts.</p>
+        <div class="article-meta"><time datetime="2026-12">Dec 2026</time><span>FieldMesh</span><span>2 min read</span><span>fieldnode, firmware, wind, sensors</span></div>
+      </div>
+    </header>
+
+    <article class="article-content">
+      <div class="article-body">
+<p>Node V4 has two reed inputs for cup anemometers, but only one was used. Now the hub's sensor selection offers Wind 1 and Wind 2, and a node can measure both, for example at two heights. Both inputs are counted over the same 10 seconds, so a node with two anemometers stays awake no longer than with one. Wind 2 travels the whole path like any other reading: node, hub, SD card, upload, server and dashboard, where each node has one wind chart with a line per input. A V3 node has no second input, so a Wind 2 picked there shows as "Not reporting".</p>
+<p>Reworking the counting also settled an old doubt. An earlier bench run had suggested that wind read high at low speed. Slow turns turned out to count correctly, but node firmware up to v1.0.4 read wind 12 to 19 % high at 7 to 12 m/s, because the contact bouncing as it opened could count as an extra closure. The new counter follows the line's level and matched the real openings within 2 on both inputs. On 18 December I ran wind end to end on the bench with two anemometers on one node, and both showed on the dashboard.</p>
+<p>The demo kit is coming together around it. Batteries for both V4 nodes and the hub arrived, and their 2 W, 6 V solar panels are wired. Under a bright lamp all three charge, at about 3.8 V. The 3D-printed mounting plates were corrected from the box maker's drawing after the first print's holes didn't line up. The boxes and panels will go on a 50 mm pipe that slips over a star picket, with printed clamps and a cap for the anemometer at the top. Those mounts are still being designed, and I'm wiring the sensors to their connector leads. Nothing is deployed yet; the demo restart comes next.</p>
+      </div>
+    </article>
+
+    <aside class="next-item" aria-labelledby="related-title">
+      <div class="article-body">
+        <p class="next-item__label">Previous note</p>
+        <h2 id="related-title"><a href="auris-first-board-brought-up.html">Auris — First Board Brought Up →</a></h2>
+        <p>The first Auris rev A boards arrived on 15 December, and board 1 passed every bring-up test the same day, from programming over its own USB port to LTE. Without microphones yet, the audio front end measured at or inside its estimates.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p>
+        <p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links">
+          <li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        <ul class="footer__links">
+          <li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
