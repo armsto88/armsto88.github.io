@@ -32,6 +32,18 @@ Then open `http://localhost:8000/`. `serve.py` is a plain static file server.
 - **Images:** add a 1600 px WebP and smaller `-800` and `-400` versions next to it, and reference them with `srcset`. Keep large originals out of the repo; everything here is published.
 - **Brand colours:** change the `--ta-*` tokens at the top of `assets/css/style.css`.
 
+## Project status badges
+
+Every project uses one of these badges, with the same wording on the homepage, `projects.html` and its own page. The badge says how far along the project is, not what kind of work it is.
+
+| Badge | Class | Use it when |
+|---|---|---|
+| In planning | `status-chip--prototype` | Nothing is built yet |
+| In design | `status-chip--prototype` | Schematics, layout or software design are under way |
+| In testing | `status-chip--prototype` | Something is built and being tested on the bench |
+| Field trials | `status-chip--prototype` | It is running outdoors on a trial basis |
+| Live | `status-chip--active` | People are using it for real, even if development continues |
+
 ## Validation
 
 ```bash
