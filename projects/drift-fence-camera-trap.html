@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drift-Fence Camera Trap | Tom Armstrong</title>
+  <meta name="description" content="Tom Armstrong’s Drift-Fence Camera Trap, in planning: a camera trap for small reptiles and amphibians that could replace the pitfall bucket in drift-fence surveys." />
+  <meta name="theme-color" content="#556241" />
+  <link rel="canonical" href="https://tomarmstrong.net/projects/drift-fence-camera-trap.html" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta property="og:title" content="Drift-Fence Camera Trap" />
+  <meta property="og:description" content="A camera trap for small reptiles and amphibians, in planning, that could replace the pitfall bucket in drift-fence surveys." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tomarmstrong.net/projects/drift-fence-camera-trap.html" />
+  <meta property="og:site_name" content="Tom Armstrong" />
+  <meta property="og:image" content="https://tomarmstrong.net/assets/brand/social-preview-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tom Armstrong — ecologist and environmental technologist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="nav" aria-label="Primary navigation"><div class="nav__inner">
+    <a href="../index.html" class="nav__logo"><img class="nav__mark" src="../assets/brand/ta-mark-olive.svg" width="58" height="32" alt="" /><span>Tom Armstrong</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu"><span class="nav__toggle-lines" aria-hidden="true"><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span><span class="nav__toggle-line"></span></span></button>
+    <ul class="nav__links" id="primary-menu"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul>
+  </div></nav>
+
+  <main id="main-content">
+    <header class="project-hero">
+      <div class="project-body">
+        <a href="../projects.html" class="back-link">All projects</a>
+        <p class="project-kicker">Herpetology · Camera traps · Embedded hardware</p>
+        <h1>Drift-Fence Camera Trap</h1>
+        <p class="project-hero__intro">A camera trap for small reptiles and amphibians, in planning, that could replace the pitfall bucket in drift-fence surveys. Animals that follow the fence cross a short passage instead of falling into a bucket, and the trap photographs each one and records its pass.</p>
+      </div>
+    </header>
+
+    <div class="project-meta-wrap"><div class="project-body">
+      <dl class="project-meta-strip">
+        <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--prototype">In planning</span></dd></div>
+        <div class="project-meta-strip__item"><dt>Context</dt><dd>Client project</dd></div>
+        <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Concept and system design</dd></div>
+        <div class="project-meta-strip__item"><dt>Started</dt><dd>2025; planning since November 2026</dd></div>
+      </dl>
+    </div></div>
+
+    <article>
+      <section class="project-section" aria-labelledby="ect-problem-title"><div class="project-body">
+          <h2 id="ect-problem-title">The monitoring problem</h2>
+          <p>Drift-fence surveys find reptiles and amphibians by leading them along a low fence into pitfall buckets, where they wait to be counted, identified and released. The method works, but every animal recorded has been caught and handled.</p>
+          <p>The aim of this project is animal welfare: fewer wild animals caught and handled in routine surveys, without losing the record of what passed.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="ect-concept-title"><div class="project-body">
+          <h2 id="ect-concept-title">The concept</h2>
+          <p>The trap takes the bucket’s place in the fence line. An animal following the fence crosses a short passage instead of falling in. Infrared beams just above the passage floor notice every pass, whatever the animal’s body temperature, which a heat sensor would miss in a cold-blooded animal, and the order in which the beams break gives the direction of the pass.</p>
+          <p>A camera photographs each animal from above under its own infrared light, by day and by night. The trap is meant to run a whole season without a visit, keep its pictures and pass records on a memory card, and send a short daily summary over the mobile network through FieldMesh, never the pictures. After collection, a sorting tool sets aside the empty pictures so that people sort the rest into groups and name the species.</p>
+          <p>This is the design as planned. None of it has been built or tested yet.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="ect-status-title"><div class="project-body">
+          <h2 id="ect-status-title">Where it stands</h2>
+          <p>The project is in planning. The features are sorted into must-haves, nice-to-haves and “dreamy” to agree work packages with the client; running self-contained for a whole season and a custom circuit board rather than plug-together modules are must-haves.</p>
+          <p>The first step is a proof of concept on a bench: a cardboard box with a 15 cm passage, a camera looking down, infrared LEDs and a single laser beam 4 mm above the floor. It has to show that a small, cold model animal breaking that beam leaves a photo in which you can tell what it is, in light and in darkness. The prototype is built in Germany; the traps are meant for surveys in Australia.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="ect-role-title"><div class="project-body">
+          <h2 id="ect-role-title">My contribution</h2>
+          <p>I am designing the trap for a client: the concept, the system design and, as the project moves on, the hardware, firmware and sorting tool.</p>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="ect-tools-title"><div class="project-body">
+        <h2 id="ect-tools-title">Tools and technologies</h2>
+        <div class="tech-list"><span class="tag-pill">ESP32-S3</span><span class="tag-pill">Infrared beams</span><span class="tag-pill">Infrared photography</span><span class="tag-pill">3D printing</span><span class="tag-pill">FieldMesh</span><span class="tag-pill">Camera traps</span><span class="tag-pill">Herpetological surveys</span></div>
+      </div></section>
+
+      <section class="project-section" aria-labelledby="ect-links-title"><div class="project-body">
+        <h2 id="ect-links-title">Follow the project</h2>
+        <p>Short updates are posted on the workbench as the work happens.</p>
+        <div class="project-links"><a href="../notes/index.html" class="btn btn--primary">Read the workbench notes</a></div>
+      </div></section>
+    </article>
+
+    <aside class="next-item" aria-labelledby="next-project-title"><div class="project-body"><p class="next-item__label">Next project</p><h2 id="next-project-title"><a href="ecopi.html">ecoPi — autonomous acoustic monitoring →</a></h2><p>OekoFor’s intelligent audio recorder for automated environmental monitoring, with on-device AI species recognition.</p></div></aside>
+  </main>
+
+  <footer class="footer"><div class="footer__inner">
+    <div><p class="footer__brand"><img class="footer__mark" src="../assets/brand/ta-mark-white.svg" width="47" height="26" alt="" /><span>Tom Armstrong</span></p><p class="footer__tagline">Ecologist and environmental technologist working across field monitoring, hardware, software and ecological data.</p></div>
+    <nav class="footer__nav" aria-label="Footer navigation"><ul class="footer__links"><li><a href="../about.html">About</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../notes/index.html" data-nav="notes">Workbench</a></li><li><a href="../cv.html">Experience</a></li><li><a href="../contact.html">Contact</a></li></ul><ul class="footer__links"><li><a href="https://github.com/armsto88" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/tomarmstrong88/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul></nav>
+    <p class="footer__copy">© <span data-current-year>2026</span> Tom Armstrong · <a href="../privacy.html">Privacy</a></p>
+  </div></footer>
+  <script src="../assets/js/main.js"></script>
+  <script data-goatcounter="https://tomarmstrong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

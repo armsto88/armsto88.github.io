@@ -3,6 +3,70 @@
   "generated_from": "content/notes/*.md",
   "posts": [
     {
+      "title": "Auris — First Sound and a 24-Hour Run",
+      "slug": "auris-first-sound-and-a-24-hour-run",
+      "url": "https://tomarmstrong.net/notes/auris-first-sound-and-a-24-hour-run.html",
+      "date": "2026-12",
+      "date_precision": "month",
+      "stage": null,
+      "project": "Auris",
+      "highlights": [
+        "Four capsules on board 1: speech about 45 dB above the quiet floor, channels matched within 0.4 dB",
+        "24-hour run on battery: 1,440 of 1,440 recordings on the second, no lost samples, every file checked",
+        "An iPhone ran a whole setup visit on the recorder's own Wi-Fi page, with two faults fixed on the way",
+        "Not shown yet: charging from the solar panel"
+      ],
+      "type": "project-update",
+      "type_label": "Project update",
+      "tags": [
+        "auris",
+        "firmware",
+        "audio",
+        "testing"
+      ],
+      "excerpt": "Auris board 1 heard its first microphones this week, and its new recorder firmware made 1,440 scheduled recordings in 24 hours on battery, every one on time, complete and intact. A phone then set the board up from start to finish over its own Wi-Fi.",
+      "image": null,
+      "image_alt": null,
+      "canonical_url": null,
+      "linkedin": null,
+      "reading_minutes": 2,
+      "sample": false,
+      "body_markdown": "After last week's bring-up, the microphone leads arrived. I tested one capsule first, then four, in a room on board 1. Every channel works. Speech rises about 45 dB above the quiet floor, the 50 Hz mains hum is only 2 to 5 µV, and the channels match within 0.4 dB. One capsule reads 3 dB hotter than the other three, which is spread between capsules rather than the board. A clap clipped at the gains I had planned, so the default gain for this capsule is now 8 dB lower.\n\nThe recorder firmware is written with ESP-IDF, Espressif's own framework, rather than the Arduino core I used for bring-up. Its first milestone is the recorder core: scheduled FLAC recordings, settings checked before they are used, a recovery path at boot, wakes from the real-time clock, and a daily health record. The milestone's exit test was 24 hours on battery with the USB cable out: a 20-second recording every minute, with the board powering off completely between them. All 1,440 recordings are on the card. Each started on its scheduled second, none lost a sample, and every file matched its checksum and decoded on a PC. The board woke by alarm 1,440 times with no crash or brownout, and its clock was within a second afterwards.\n\nThe check found one surprise, and it wasn't the board. The PC's card reader handed back wrong data six times in 4,320 file reads, without reporting an error. Each file read correctly the next time, and the checking tool now reads a file again before calling it damaged.\n\nThen a phone. The recorder serves its own setup page over Wi-Fi, and an iPhone ran a whole visit on it: setting the clock, deploying, a four-microphone test, starting, ending and finishing. Two firmware faults were fixed along the way. The phone also didn't reconnect after the Wi-Fi paused for a recording, so the Wi-Fi now stays on through recordings during a visit. A first try of the solar input passed the panel's voltage through to the charger with no faults, but it didn't charge from a panel indoors. Too little light or too much resistance in the path could explain that, and I haven't found out which yet.",
+      "body_html": "<p>After last week's bring-up, the microphone leads arrived. I tested one capsule first, then four, in a room on board 1. Every channel works. Speech rises about 45 dB above the quiet floor, the 50 Hz mains hum is only 2 to 5 µV, and the channels match within 0.4 dB. One capsule reads 3 dB hotter than the other three, which is spread between capsules rather than the board. A clap clipped at the gains I had planned, so the default gain for this capsule is now 8 dB lower.</p>\n<p>The recorder firmware is written with ESP-IDF, Espressif's own framework, rather than the Arduino core I used for bring-up. Its first milestone is the recorder core: scheduled FLAC recordings, settings checked before they are used, a recovery path at boot, wakes from the real-time clock, and a daily health record. The milestone's exit test was 24 hours on battery with the USB cable out: a 20-second recording every minute, with the board powering off completely between them. All 1,440 recordings are on the card. Each started on its scheduled second, none lost a sample, and every file matched its checksum and decoded on a PC. The board woke by alarm 1,440 times with no crash or brownout, and its clock was within a second afterwards.</p>\n<p>The check found one surprise, and it wasn't the board. The PC's card reader handed back wrong data six times in 4,320 file reads, without reporting an error. Each file read correctly the next time, and the checking tool now reads a file again before calling it damaged.</p>\n<p>Then a phone. The recorder serves its own setup page over Wi-Fi, and an iPhone ran a whole visit on it: setting the clock, deploying, a four-microphone test, starting, ending and finishing. Two firmware faults were fixed along the way. The phone also didn't reconnect after the Wi-Fi paused for a recording, so the Wi-Fi now stays on through recordings during a visit. A first try of the solar input passed the panel's voltage through to the charger with no faults, but it didn't charge from a panel indoors. Too little light or too much resistance in the path could explain that, and I haven't found out which yet.</p>"
+    },
+    {
+      "title": "Drift-Fence Camera Trap — Planning the First Test",
+      "slug": "drift-fence-camera-trap-planning-the-first-test",
+      "url": "https://tomarmstrong.net/notes/drift-fence-camera-trap-planning-the-first-test.html",
+      "date": "2026-12",
+      "date_precision": "month",
+      "stage": null,
+      "project": "Drift-Fence Camera Trap",
+      "highlights": [
+        "Aim: fewer wild animals caught and handled in routine reptile and amphibian surveys",
+        "Features sorted into must-haves, nice-to-haves and 'dreamy' to agree the work packages with the client",
+        "First proof of concept planned: a cold model animal breaks a beam 4 mm above the floor and leaves a recognisable photo, in light and in darkness",
+        "Still planning: nothing has been built yet"
+      ],
+      "type": "project-update",
+      "type_label": "Project update",
+      "tags": [
+        "drift-fence-camera-trap",
+        "camera-trap",
+        "planning",
+        "hardware"
+      ],
+      "excerpt": "A new project in planning, a camera trap for small reptiles and amphibians that could replace the pitfall bucket in drift-fence surveys. The features are sorted into tiers with the client, and the first proof of concept, a cardboard box on a bench, is planned.",
+      "image": null,
+      "image_alt": null,
+      "canonical_url": null,
+      "linkedin": null,
+      "reading_minutes": 2,
+      "sample": false,
+      "body_markdown": "Drift-fence surveys find reptiles and amphibians by leading them along a low fence into a pitfall bucket, where they wait to be counted and handled. This project is a camera trap that could take the bucket's place. An animal following the fence crosses a short passage instead of falling in. Infrared beams notice every pass, whatever the animal's body temperature, and a camera photographs it from above under its own infrared light, by day and by night. The trap should run a whole season without a visit, keep its records on a memory card and send a short daily summary over the mobile network through FieldMesh, never the pictures. The aim is animal welfare: fewer wild animals caught and handled in routine surveys.\n\nIt is in planning, and nothing has been built yet. This week I sorted the features into three tiers, must-haves, nice-to-haves and \"dreamy\", so that the client and I can agree work packages and put the effort where it matters. Running self-contained for a whole season or sample period, and a custom circuit board rather than plug-together modules, are must-haves. Settings and firmware updates over the air went into \"dreamy\". The client has broadly approved the tiers.\n\nThe first step is a proof of concept on a bench: a cardboard box with a 15 cm passage, a camera looking straight down, infrared LEDs beside it and a single laser beam 4 mm above the floor. In six steps, from checking the camera to 60 test passes, it has to show that a small, cold model animal breaking that beam leaves a photo in which you can tell what it is, in light and in darkness. The housing will be built around a bucket size that can be bought in both Germany, where the prototype is built, and Australia, where the traps will be used. The first camera is ordered. Whether it has no infrared filter, which night pictures need, is the first thing the test checks.",
+      "body_html": "<p>Drift-fence surveys find reptiles and amphibians by leading them along a low fence into a pitfall bucket, where they wait to be counted and handled. This project is a camera trap that could take the bucket's place. An animal following the fence crosses a short passage instead of falling in. Infrared beams notice every pass, whatever the animal's body temperature, and a camera photographs it from above under its own infrared light, by day and by night. The trap should run a whole season without a visit, keep its records on a memory card and send a short daily summary over the mobile network through FieldMesh, never the pictures. The aim is animal welfare: fewer wild animals caught and handled in routine surveys.</p>\n<p>It is in planning, and nothing has been built yet. This week I sorted the features into three tiers, must-haves, nice-to-haves and \"dreamy\", so that the client and I can agree work packages and put the effort where it matters. Running self-contained for a whole season or sample period, and a custom circuit board rather than plug-together modules, are must-haves. Settings and firmware updates over the air went into \"dreamy\". The client has broadly approved the tiers.</p>\n<p>The first step is a proof of concept on a bench: a cardboard box with a 15 cm passage, a camera looking straight down, infrared LEDs beside it and a single laser beam 4 mm above the floor. In six steps, from checking the camera to 60 test passes, it has to show that a small, cold model animal breaking that beam leaves a photo in which you can tell what it is, in light and in darkness. The housing will be built around a bucket size that can be bought in both Germany, where the prototype is built, and Australia, where the traps will be used. The first camera is ordered. Whether it has no infrared filter, which night pictures need, is the first thing the test checks.</p>"
+    },
+    {
       "title": "Soundscape Atlas — Queensland",
       "slug": "soundscape-atlas-queensland",
       "url": "https://tomarmstrong.net/notes/soundscape-atlas-queensland.html",
