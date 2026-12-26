@@ -97,7 +97,7 @@
           <li class="flow__step">
             <span class="flow__number" aria-hidden="true">3</span>
             <h3 class="flow__title">Collect</h3>
-            <p>At a scheduled sync window the FieldHub gives each node its turn over ESP-NOW and writes every reading to its own storage.</p>
+            <p>At a scheduled sync window the FieldHub gives each node its turn over ESP-NOW and writes every reading to its SD card.</p>
           </li>
           <li class="flow__step">
             <span class="flow__number" aria-hidden="true">4</span>
@@ -128,12 +128,12 @@
             <ul class="spec-list">
               <li><strong>Light spectrum</strong><span>AS7341, eight bands from 415 to 680&nbsp;nm plus clear and near-infrared</span></li>
               <li><strong>Air temperature and humidity</strong><span>SHT4x in a radiation shield</span></li>
-              <li><strong>Wind speed</strong><span>Reed-cup anemometer</span></li>
+              <li><strong>Wind speed</strong><span>Reed-cup anemometer; Node V4 takes two</span></li>
               <li><strong>Soil moisture and temperature</strong><span>Two CWT TH-A probes</span></li>
               <li><strong>Battery voltage</strong><span>For device health</span></li>
             </ul>
             <p><strong>Raw by design:</strong> soil moisture is stored as probe voltage and light as raw counts, so calibration curves can be applied in analysis without changing the nodes.</p>
-            <p><strong>Node V3</strong> is the board used for the 2026 bench and field trials. <strong>Node V4</strong> is a redesign for more kinds of sensor: an MPPT solar charger that blocks charging at unsafe battery temperatures, selectable 3.3, 5 or 12&nbsp;V sensor power, protected analogue inputs, four-channel I²C expansion, RS-485/Modbus and SDI-12 for commercial sensors, and two protected pulse inputs. Its layout is complete, and the final review changes are being made before prototype production.</p>
+            <p><strong>Node V3</strong> is the board used in the 2026 field trials. <strong>Node V4</strong> is a redesign for more kinds of sensor: an MPPT solar charger that blocks charging at unsafe battery temperatures, selectable 3.3, 5 or 12&nbsp;V sensor power, protected analogue inputs, four-channel I²C expansion, RS-485/Modbus and SDI-12 for commercial sensors, and two protected pulse inputs. The first boards arrived on 6 November 2026, and two of them now run on the bench. No RS-485 or SDI-12 sensor has been read yet.</p>
           </div>
         </div>
       </section>
@@ -153,7 +153,7 @@
             <p>The FieldHub is the site’s gateway: a solar-powered custom board with an ESP32, an LTE Cat-1 modem, a real-time clock and microSD storage, in a weatherproof box on a mast. It opens the sync windows, confirms each delivery and keeps everything on site.</p>
             <p><strong>Two ways to reach the data.</strong> With LTE, the hub uploads on its own schedule to the FieldMesh cloud or to a project’s own HTTPS endpoint. Without it, the hub runs standalone and the data is exported on site.</p>
             <p><strong>Set up from a phone.</strong> A button on the hub opens a password-protected setup network for 30 minutes. From there, operators find and pair nodes, name them, set the recording schedule and data destination, and start recording, with no laptop or internet needed.</p>
-            <p><strong>FieldHub v2</strong> brings the gateway onto one custom board. Revision 6 is in bench bring-up: on the first board, the four I²C sensor ports work at up to 400&nbsp;kHz, the analogue inputs read within about 1% of a reference meter, and the SD card passes 100 consecutive mount-and-log runs after a fix to the storage library. The findings feed into the next revision.</p>
+            <p><strong>FieldHub v2</strong> brings the gateway onto one custom board. Revision 6 is the current board and runs the whole system on the bench. It takes up to 16 nodes and refuses a 17th, and it keeps every reading on its SD card, which is also what it uploads from. The findings feed into the next revision.</p>
           </div>
         </div>
         <div class="project-body">
@@ -187,14 +187,14 @@
           <p class="showcase__credit">Screens from the first deployment at a UNE solar farm, August–September 2026. Prototype readings, unvalidated: shown to illustrate the dashboard, not as ecological findings.</p>
         </div>
         <div class="project-body">
-          <p>From the same interface, operators pause and resume nodes, change the recording interval, end and archive deployments, and set up new FieldHubs from a QR code that holds a short-lived, single-use provisioning code.</p>
+          <p>From the same interface, operators pause and resume nodes, change the recording interval, end and archive deployments, and set up new FieldHubs from a QR code that holds a short-lived, single-use provisioning code. They can also compare up to 16 nodes, check the state of a hub’s SD card, and start firmware updates for hubs and nodes.</p>
         </div>
       </section>
 
       <section class="project-section" aria-labelledby="fieldmesh-cloud-title"><div class="project-body">
         <h2 id="fieldmesh-cloud-title">Cloud, security and updates</h2>
         <p>The backend runs on Supabase: PostgreSQL with Row Level Security, Auth, Edge Functions, Realtime and Storage. Each FieldHub has its own revocable key, stored only as a hash. Uploads are authenticated before they are read, size-limited and idempotent, and a device with an implausible clock cannot overwrite state recorded from a trusted one.</p>
-        <p>FieldHub firmware updates are signed with Ed25519, checked against a SHA-256 hash and installed into A/B slots, rolling back automatically if a new image fails to confirm itself after boot. A full over-the-air update has run on a bench hub; the first release through the production pipeline is still to come. A CI pipeline tests the dashboard, the database access rules, the Edge Functions and concurrent sessions.</p>
+        <p>FieldHub firmware updates are signed with Ed25519, checked against a SHA-256 hash and installed into A/B slots, rolling back automatically if a new image fails to confirm itself after boot. Since November 2026 a hub on the bench has taken signed releases over LTE, and it passes signed node releases on to its nodes. On 3 December two Node V4 boards <a href="../notes/fieldnode-updates-through-the-hub.html">updated this way</a> on their own batteries. A node keeps a new version only once its next sync has reached the hub, and otherwise goes back to the old one. A CI pipeline tests the dashboard, the database access rules, the Edge Functions and concurrent sessions.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="fieldmesh-power-title"><div class="project-body">
@@ -207,14 +207,16 @@
         <h2 id="fieldmesh-trials-title">Testing and field trials</h2>
         <p><strong>Bench:</strong> multi-node validation began in May 2026, alongside ESP-NOW link testing at distances of up to 100&nbsp;m. Deployment-lifecycle scenarios have been tested on-device and against the production backend.</p>
         <p><strong>First end-to-end path:</strong> in July 2026 three nodes carried readings through the FieldHub and LTE into the cloud database, followed by a three-node trial in Germany.</p>
-        <p><strong>First field deployment:</strong> four nodes and a FieldHub were deployed at a UNE solar-farm study site in Australia in August 2026. Field setup drove several firmware changes, including a longer cold-start registration budget for the modem and fixes to chunked LTE uploads.</p>
+        <p><strong>First field deployment:</strong> four Node V3 nodes and a FieldHub ran at a UNE solar-farm study site in Australia for 19.5 days, from 19 August to 8 September 2026. Field setup drove several firmware changes, including a longer cold-start registration budget for the modem and fixes to chunked LTE uploads.</p>
+        <p>In the last two weeks, at one reading every 20 minutes, all 3,788 recorded readings reached the database, with no gaps and no duplicates. Over the whole run it was 82%. The losses all fell in the first six days, while shorter recording intervals were in use during setup and a node’s memory held little more than one sync. The firmware of the time also skipped one scheduled reading at each sync, which has since been fixed. A node can now store about 4,200 readings, but that has not been tested in the field yet.</p>
+        <p><strong>Bench system tests:</strong> in November 2026 a hub went <a href="../notes/fieldhub-38-hours-offline-and-seven-power-cuts.html">38 hours without a mobile connection</a>, with about 9,000 readings waiting on its SD card. Once the SIM was back, every one of them reached the database exactly once, and seven power cuts lost no saved reading. In December one hub ran <a href="../notes/fieldhub-sixteen-nodes.html">16 nodes</a> for about 16 hours, until the batteries went flat. Eleven of them were real radios and five were made-up entries, so a run with 16 real nodes is still to do.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="fieldmesh-status-title"><div class="project-body">
         <h2 id="fieldmesh-status-title">Current status</h2>
-        <p><strong>Hardware:</strong> FieldHub v2 revision 6 is in bench bring-up, with its sensor ports, analogue inputs and SD storage verified on the first board and ESP-NOW, RTC backup and longer wake-cycle tests next. The Node V4 layout is complete, with the final review changes being made before prototype production.</p>
-        <p><strong>Network:</strong> a bench test of sync timing between the hub and multiple nodes is being set up, so that node capacity rests on measured behaviour rather than estimates.</p>
-        <p><strong>Next:</strong> multi-week deployments to measure upload reliability and battery life under sustained field duty, calibration of the soil-moisture probes, and the first release through the production update pipeline.</p>
+        <p><strong>Hardware:</strong> FieldHub v2 revision 6 and two Node V4 boards run together on the bench, with batteries and solar panels. Nothing is deployed outdoors at the moment.</p>
+        <p><strong>Firmware:</strong> storage on the SD card, 16 nodes per hub and updates over the air for hubs and nodes all work on the bench. A Node V4 can now measure <a href="../notes/fieldnode-two-wind-inputs.html">wind at two places</a>, for example at two heights.</p>
+        <p><strong>Next:</strong> a demo with the two V4 nodes and all their sensors, a range test in the field, and a run of at least two weeks with as many real nodes as I can build. Battery life, sleep current and the calibration of the soil-moisture probes are still to be measured.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="fieldmesh-links-title"><div class="project-body">

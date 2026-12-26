@@ -46,7 +46,7 @@
       <dl class="project-meta-strip">
         <div class="project-meta-strip__item"><dt>Status</dt><dd><span class="status-chip status-chip--prototype">In testing</span></dd></div>
         <div class="project-meta-strip__item"><dt>Context</dt><dd>Independent project</dd></div>
-        <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Concept, architecture and hardware design</dd></div>
+        <div class="project-meta-strip__item"><dt>Contribution</dt><dd>Concept, hardware, firmware and dashboard</dd></div>
         <div class="project-meta-strip__item"><dt>Started</dt><dd>2026</dd></div>
       </dl>
     </div></div>
@@ -71,21 +71,81 @@
           </div>
       </div></section>
 
+      <section class="project-section" aria-labelledby="auris-setup-title">
+        <div class="project-body">
+          <h2 id="auris-setup-title">Set up from a phone</h2>
+          <p>A button on the recorder opens its own Wi-Fi network, and the recorder serves its setup page there. There is no app to install and no internet needed. The page sets the clock, the deployment and the recording schedule, then records ten seconds from each microphone, shows the levels and plays them back.</p>
+          <p>On 24 December 2026 an iPhone ran a <a href="../notes/auris-first-sound-and-a-24-hour-run.html">whole visit</a> this way on the first board.</p>
+        </div>
+        <div class="phone-row">
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/auris/setup-overview.webp" data-lightbox="auris" data-alt="Auris setup page on a phone: battery and microSD state of recorder AUR-0001, and a set-up list with clock, deployment, recording, test recording, and LTE all ticked"><img src="../assets/project_pics/auris/setup-overview-400.webp" srcset="../assets/project_pics/auris/setup-overview-400.webp 400w, ../assets/project_pics/auris/setup-overview.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Auris setup page on a phone: battery and microSD state of recorder AUR-0001, and a set-up list with clock, deployment, recording, test recording, and LTE all ticked" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Overview</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/auris/setup-clock.webp" data-lightbox="auris" data-alt="Clock screen on a phone: the recorder’s time beside the phone’s time, with the message that the recorder is on time"><img src="../assets/project_pics/auris/setup-clock-400.webp" srcset="../assets/project_pics/auris/setup-clock-400.webp 400w, ../assets/project_pics/auris/setup-clock.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Clock screen on a phone: the recorder’s time beside the phone’s time, with the message that the recorder is on time" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Clock</figcaption>
+          </figure>
+          <figure class="phone-row__item phone-row__item--solo">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/auris/setup-recording.webp" data-lightbox="auris" data-alt="Recording settings on a phone: four microphones switched on, the choice of direct input or preamp, and the schedule"><img src="../assets/project_pics/auris/setup-recording-400.webp" srcset="../assets/project_pics/auris/setup-recording-400.webp 400w, ../assets/project_pics/auris/setup-recording.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Recording settings on a phone: four microphones switched on, the choice of direct input or preamp, and the schedule" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Recording</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/auris/setup-test.webp" data-lightbox="auris" data-alt="Test recording on a phone: peak level, average level and clipping for each of four microphones, written to the card and read back, with a player per microphone"><img src="../assets/project_pics/auris/setup-test-400.webp" srcset="../assets/project_pics/auris/setup-test-400.webp 400w, ../assets/project_pics/auris/setup-test.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Test recording on a phone: peak level, average level and clipping for each of four microphones, written to the card and read back, with a player per microphone" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Test recording</figcaption>
+          </figure>
+          <figure class="phone-row__item">
+            <div class="phone"><a class="phone__screen" href="../assets/project_pics/auris/setup-ready.webp" data-lightbox="auris" data-alt="Checklist on a phone with everything ticked, from clock, position and schedule to microphones, battery and LTE, above a Start deployment button"><img src="../assets/project_pics/auris/setup-ready-400.webp" srcset="../assets/project_pics/auris/setup-ready-400.webp 400w, ../assets/project_pics/auris/setup-ready.webp 780w" sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" width="400" height="866" alt="Checklist on a phone with everything ticked, from clock, position and schedule to microphones, battery and LTE, above a Start deployment button" loading="lazy" decoding="async" /></a></div>
+            <figcaption>Ready to deploy</figcaption>
+          </figure>
+        </div>
+        <div class="project-body">
+          <p class="showcase__credit">Screens from the setup page with a simulated recorder and a made-up deployment, 26 December 2026.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="auris-dashboard-title">
+        <div class="project-body">
+          <h2 id="auris-dashboard-title">The dashboard</h2>
+          <p>Each recorder is meant to check in once a day over LTE with a short health record. The dashboard turns those records into a view of the whole fleet: which recorders are on schedule, which need a visit, and what each one has recorded. Settings can be changed there too, and the recorder collects them at its next check-in.</p>
+          <p>For now the dashboard runs on my own computer with simulated recorders. No real recorder has checked in yet.</p>
+        </div>
+        <div class="showcase" data-showcase>
+          <div class="laptop" id="au-screens-panel" role="tabpanel" aria-labelledby="au-view-fleet">
+            <div class="laptop__screen">
+              <a class="laptop__display" href="../assets/project_pics/auris/dashboard-fleet.webp" data-lightbox="auris" data-alt="Auris dashboard fleet page with a simulated fleet: 8 of 10 recorders checking in as expected, 98.4% recording effort over seven days, and a table of recorders with the silent, late and low-battery ones first" data-showcase-link>
+                <img src="../assets/project_pics/auris/dashboard-fleet.webp" width="1600" height="1000" alt="Auris dashboard fleet page with a simulated fleet: 8 of 10 recorders checking in as expected, 98.4% recording effort over seven days, and a table of recorders with the silent, late and low-battery ones first" loading="lazy" decoding="async" data-showcase-image />
+              </a>
+            </div>
+            <div class="laptop__base" aria-hidden="true"></div>
+          </div>
+          <div class="showcase__tabs" role="tablist" aria-label="Auris dashboard screens">
+            <button type="button" role="tab" id="au-view-fleet" aria-selected="true" aria-controls="au-screens-panel" tabindex="0" data-src="../assets/project_pics/auris/dashboard-fleet.webp" data-alt="Auris dashboard fleet page with a simulated fleet: 8 of 10 recorders checking in as expected, 98.4% recording effort over seven days, and a table of recorders with the silent, late and low-battery ones first" data-caption="The fleet: how many recorders check in as expected, and a list with the ones that need a look first.">Fleet</button>
+            <button type="button" role="tab" id="au-view-recorder" aria-selected="false" aria-controls="au-screens-panel" tabindex="-1" data-src="../assets/project_pics/auris/dashboard-recorder.webp" data-alt="Auris dashboard page for one simulated recorder that needs attention: battery at 18% on a reduced schedule, with charts of recordings obtained per day and battery charge over 30 days" data-caption="One recorder: its state, what needs attention, and 30 days of recordings and battery charge.">Recorder</button>
+            <button type="button" role="tab" id="au-view-coverage" aria-selected="false" aria-controls="au-screens-panel" tabindex="-1" data-src="../assets/project_pics/auris/dashboard-coverage.webp" data-alt="Auris dashboard coverage matrix: twelve simulated recorders in rows and fourteen days in columns, shaded by the share of scheduled recordings obtained" data-caption="Coverage: the share of scheduled recordings each recorder obtained, day by day.">Coverage</button>
+            <button type="button" role="tab" id="au-view-settings" aria-selected="false" aria-controls="au-screens-panel" tabindex="-1" data-src="../assets/project_pics/auris/dashboard-settings.webp" data-alt="Auris dashboard settings editor: a recording window from one hour before to two hours after sunrise, drawn over the year with sunrise and sunset, beside a review of the change before it is sent" data-caption="Settings: a recording window that follows the sunrise through the year, with a review of the change before it is sent.">Settings</button>
+          </div>
+          <p class="showcase__caption" aria-live="polite" data-showcase-caption>The fleet: how many recorders check in as expected, and a list with the ones that need a look first.</p>
+          <p class="showcase__credit">Screens from the development version with a simulated fleet, 26 December 2026. No real recorders or places are shown.</p>
+        </div>
+      </section>
+
       <section class="project-section" aria-labelledby="auris-status-title"><div class="project-body">
           <h2 id="auris-status-title">Where it stands</h2>
           <p>Auris is in hardware testing. The schematic went through two independent datasheet reviews and was frozen for layout on 19 November 2026, at 346 parts across the power, audio, LTE and MCU sheets. Approved changes since then have gone through change control, and the board now carries 376 parts.</p>
-          <p>As of 27 November 2026 the rev A board is fully routed and its design-rule check is clean. The same day, two independent reviews went through its critical areas: the LTE antenna feed, the switching converters, the battery current path and the analog audio. The fixes chosen for rev A are applied, and the rest are listed for rev B. I exported the fabrication files on 29 November, and JLCPCB assembled the first boards.</p>
+          <p>By 27 November 2026 the rev A board was fully routed and its design-rule check was clean. The same day, two independent reviews went through its critical areas: the LTE antenna feed, the switching converters, the battery current path and the analog audio. The fixes chosen for rev A were applied, and the rest are listed for rev B. I exported the fabrication files on 29 November, and JLCPCB assembled the first boards.</p>
           <p>The first two boards arrived on 15 December. Board 1 passed every bring-up test, and its audio front end measured at or inside its estimates. With four microphones and the new recorder firmware it then made 1,440 scheduled recordings in a 24-hour run on battery. Board 2, solar charging and sleep current are still to test.</p>
+          <p>The recorder firmware now runs the schedule, writes FLAC files with a checksum for each one, keeps a daily health record and serves the setup page. The next step is the daily check-in over LTE, from the first board to the dashboard.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="auris-role-title"><div class="project-body">
           <h2 id="auris-role-title">My contribution</h2>
-          <p>Auris is my own project. I set the concept and architecture, chose the parts, and am designing the schematic and the PCB.</p>
+          <p>Auris is my own project. I set the concept and architecture, chose the parts and designed the schematic and the PCB, and I am building the recorder firmware, the setup page and the dashboard.</p>
       </div></section>
 
       <section class="project-section" aria-labelledby="auris-tools-title"><div class="project-body">
         <h2 id="auris-tools-title">Tools and technologies</h2>
-        <div class="tech-list"><span class="tag-pill">EasyEDA Pro</span><span class="tag-pill">PCB design</span><span class="tag-pill">ESP32-S3</span><span class="tag-pill">LTE Cat 1</span><span class="tag-pill">Solar power</span><span class="tag-pill">Low-power hardware</span><span class="tag-pill">Audio front ends</span><span class="tag-pill">Passive acoustic monitoring</span></div>
+        <div class="tech-list"><span class="tag-pill">EasyEDA Pro</span><span class="tag-pill">PCB design</span><span class="tag-pill">ESP32-S3</span><span class="tag-pill">ESP-IDF</span><span class="tag-pill">LTE Cat 1</span><span class="tag-pill">Solar power</span><span class="tag-pill">Low-power hardware</span><span class="tag-pill">Audio front ends</span><span class="tag-pill">TypeScript</span><span class="tag-pill">Supabase</span><span class="tag-pill">Passive acoustic monitoring</span></div>
       </div></section>
 
       <section class="project-section" aria-labelledby="auris-links-title"><div class="project-body">
